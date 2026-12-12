@@ -1,111 +1,92 @@
-<!-- GENERATED DERIVATIVE: yzrswork/obsidian-vault@769f7325c95c160def77ea871ceaacf82d9f00d9 / PlayGuide_HTML/yzrsnote_A5_pages/data/junk-yard-2026.json; generated with scripts/generate_work_pages.py --slug pdb-1, then adapted only for this production route; do not edit content by hand. -->
+<!-- GENERATED DERIVATIVE: yzrswork/obsidian-vault@e853220 web-zine/render.py (public); core PlayGuide_HTML/yzrsnote_A5_pages/data/junk-yard-2026.json + web-zine/works/*.json; do not edit by hand. -->
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="PDB-1 / 配電盤 — JUNK YARD 2026">
-<link rel="canonical" href="https://yzrswork.com/junkyard/works/pdb-1/">
-<script src="/analytics.js"></script>
-<title>PDB-1 — JUNK YARD 2026</title>
-<style>
-:root {
-  --ink: #1c1a16;
-  --paper: #f6f1e8;
-  --paper-alt: #e8e1d4;
-  --rule: #c8bfae;
-  --muted: #6f675b;
-  --accent: #b5451b;
-  --navy: #1a2048;
-  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-  color: var(--ink);
-  background: #ddd3c2;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PDB-1 配電盤 — JUNK YARD 2026 | や印工務店</title>
+  <meta name="description" content="複数の作品へ電源を配るための配電部分を、隠す裏方ではなく一枚の作品として表面実装にしました。入力されたDC電源を分岐し、スイッチ、分配端子をひとつのボード上にまとめています。JUNK YARDでは5V MAINの起点として運用です。">
+  <link rel="canonical" href="https://yzrswork.com/junkyard/works/pdb-1/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="や印工務店">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="PDB-1 配電盤 — JUNK YARD 2026 | や印工務店">
+  <meta property="og:description" content="複数の作品へ電源を配るための配電部分を、隠す裏方ではなく一枚の作品として表面実装にしました。入力されたDC電源を分岐し、スイッチ、分配端子をひとつのボード上にまとめています。JUNK YARDでは5V MAINの起点として運用です。">
+  <meta property="og:url" content="https://yzrswork.com/junkyard/works/pdb-1/">
+  <meta property="og:image" content="https://assets.yzrswork.com/junkyard/2026/works/pdb-1/official/ff7b503a878b.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "PDB-1",
+  "url": "https://yzrswork.com/junkyard/works/pdb-1/",
+  "description": "複数の作品へ電源を配るための配電部分を、隠す裏方ではなく一枚の作品として表面実装にしました。入力されたDC電源を分岐し、スイッチ、分配端子をひとつのボード上にまとめています。JUNK YARDでは5V MAINの起点として運用です。",
+  "inLanguage": "ja",
+  "creator": {
+    "@type": "Organization",
+    "name": "や印工務店",
+    "url": "https://yzrswork.com/"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "JUNK YARD 2026",
+    "url": "https://yzrswork.com/junkyard/"
+  },
+  "alternateName": "配電盤",
+  "image": "https://assets.yzrswork.com/junkyard/2026/works/pdb-1/official/ff7b503a878b.jpeg",
+  "dateCreated": "2026"
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; min-width: 0; }
-body { overflow-x: hidden; }
-.page {
-  width: min(100%, 680px);
-  margin: 0 auto;
-  min-height: 100svh;
-  padding: max(22px, env(safe-area-inset-top)) 20px max(36px, env(safe-area-inset-bottom));
-  background: var(--paper);
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "や印工務店",
+      "item": "https://yzrswork.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "JUNK YARD 2026",
+      "item": "https://yzrswork.com/junkyard/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "PDB-1",
+      "item": "https://yzrswork.com/junkyard/works/pdb-1/"
+    }
+  ]
 }
-.eyebrow, dt, .asset-state, .note-link {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-}
-.eyebrow { color: var(--accent); font-size: .72rem; }
-h1 { margin: 8px 0 0; color: var(--navy); font-size: clamp(2.35rem, 13vw, 4.5rem); line-height: .95; }
-.subtitle { margin: 8px 0 22px; color: var(--muted); font-size: .95rem; }
-.visual {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  background: var(--paper-alt);
-}
-.visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.asset-state { padding: 20px; color: var(--muted); font-size: .72rem; text-align: center; }
-section { padding: 24px 0; border-bottom: 1px solid var(--rule); }
-h2 { margin: 0 0 12px; font-size: .75rem; letter-spacing: .15em; color: var(--accent); }
-h3 { margin: 0 0 4px; font-size: .95rem; color: var(--navy); }
-.archive-item { margin: 0 0 16px; }
-.archive-item:last-child { margin-bottom: 0; }
-p { margin: 0; font-size: 1rem; line-height: 1.85; overflow-wrap: anywhere; }
-dl { margin: 0; }
-.spec { display: grid; grid-template-columns: minmax(5.5rem, 30%) minmax(0, 1fr); gap: 8px 14px; padding: 10px 0; border-bottom: 1px dotted var(--rule); }
-.spec:last-child { border-bottom: 0; }
-dt { color: var(--muted); font-size: .68rem; }
-dd { margin: 0; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .82rem; line-height: 1.55; overflow-wrap: anywhere; }
-.note-link {
-  display: block;
-  margin-top: 28px;
-  padding: 16px 18px;
-  color: #fff;
-  background: var(--navy);
-  border-left: 5px solid var(--accent);
-  font-size: .78rem;
-  text-decoration: none;
-}
-.note-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-@media (min-width: 560px) { .page { padding-inline: 32px; } }
-</style>
+</script>
+  <script src="/analytics.js"></script>
+  <link rel="stylesheet" href="/styles/yzrs-header.css">
+  <link rel="stylesheet" href="/junkyard/zine.css">
 </head>
-<body>
-<main class="page">
-  <div class="eyebrow">JUNK YARD 2026 / WORK PDB-1</div>
-  <h1>PDB-1</h1>
-  <p class="subtitle">配電盤</p>
-  <div class="visual"><img src="https://assets.yzrswork.com/junkyard/2026/works/pdb-1/official/ff7b503a878b.jpeg" alt="PDB-1"></div>
-  <section>
-    <h2>CONCEPT / コンセプト</h2>
-    <p>複数の作品へ電源を配るための配電部分を、隠す裏方ではなく一枚の作品として表面実装にしました。入力されたDC電源を分岐し、スイッチ、分配端子をひとつのボード上にまとめています。JUNK YARDでは5V MAINの起点として運用です。</p>
-  </section>
-  <section>
-    <h2>KEY SPECS / 主要仕様</h2>
-    <dl><div class="spec"><dt>TYPE</dt><dd>power</dd></div><div class="spec"><dt>SIZE</dt><dd>180 × 238 mm</dd></div><div class="spec"><dt>POWER</dt><dd>DC power distribution / exhibition source: 5V MAIN</dd></div><div class="spec"><dt>PARTS</dt><dd>WAGO SPL-2, red / blue busbar terminal blocks, control box, toggle switch, green LED</dd></div></dl>
-  </section>
-  <section>
-    <h2>PRODUCTION MEMO / 制作メモ</h2>
-    <p>ジャンクで手に入れた大きな端子台や、赤と青のバスバー、WAGOなど、手元にあった配電用の部品を組み合わせて作りました。機能だけなら箱の中に隠せる部分ですが、配線や端子そのものが見えるよう、一枚のボード上に並べています。</p>
-  </section>
-  <section>
-    <h2>TROUBLES / 制作トラブルと切り分け</h2>
-    <div class="archive-item"><h3>SPL-2 は分岐できなかった</h3><p>WAGO SPL-2 は、1本の入力を2本へ分岐できる部品だと勘違いして進めていた。実物は入力と出力の1対1パススルーで、分岐はできない。導通を改めてチェックして気づいた。用途は接続口として便利なことに変わりないため、採用は続けた。</p></div><div class="archive-item"><h3>SPL-2 の固定方法の変更</h3><p>当初は SPL-2 をエポキシで背板へ貼る計画だったが、スプリングが硬く、ケーブルを抜き差しするたびに剥離方向の力がかかり、剥がれるのが時間の問題だった。マジックテープの脱着式へ変更し、レイアウト変更と個別メンテナンスができるようになった。</p></div><div class="archive-item"><h3>展示受け入れ時の出力異常</h3><p>2026-10-04 の final acceptance で、下部出力 LINE の一系統が約0.1mV しか出ていないことを確認し、配線を修復した。</p></div>
-  </section>
-  <section>
-    <h2>MEASUREMENTS / 実測</h2>
-    <div class="archive-item"><h3>完成時の電圧と LED の調整</h3><p>完成時の電圧計の表示は 5.58V。緑 LED は、通常の150オーム前後では展示空間で眩しすぎるため、抵抗を970オームにして電流を約5mAまで絞り、ぼんやり光る程度に調整した。</p></div><div class="archive-item"><h3>受け入れ試験（2026-10-04）</h3><p>配線の修復後、PDB-1 から MO-1 と IM-1 へ給電して3時間以上連続駆動し、異常なし。volt-1 を加えた本番構成でも2から3時間運用し、判定は acceptance COMPLETE / PASS。</p></div>
-  </section>
-  <section>
-    <h2>EXHIBITION / 展示</h2>
-    <p>JUNK YARD（2026-10-11 から 10-25、仙川 TINY CAFE）の最終展示9点の1つ。会期中は 5V MAIN の起点として、モバイルバッテリーから MO-1、IM-1、volt-1 へ給電した。作品紹介は 2026-10-02 に投稿された。</p>
-  </section>
-  <a class="note-link" href="https://note.com/yzrswork/n/nf10af42494eb">noteで制作過程・技術詳細を読む →</a>
-</main>
+<body class="public-zine">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="/guides/hajimete-no-denshi-kousaku-starter-guide/">Guide</a><a href="/#toolbox">道具箱</a><a href="/times/">Times</a><a href="/about/">工房案内</a></nav></div></header>
+  <main id="main" class="page">
+<header class="masthead"><a class="publication-name" href="/junkyard/">YZRS e-ZINE</a>
+<div class="edition-meta"><p class="meta">JUNK YARD 2026</p><p class="work-position"><span class="sr-only">作品 </span>03 / 09</p></div></header>
+<header class="look" aria-label="LOOK">
+<h1>PDB-1</h1>
+<p class="subtitle">配電盤</p>
+<p class="deck">作品へ電源を配る裏方を、そのまま表へ出したPDB-1。便利さのための配線が、どうやって見せる構造とメンテナンスできる作品へ変わったかを追った記録です。</p>
+<figure class="hero"><img src="https://assets.yzrswork.com/junkyard/2026/works/pdb-1/official/ff7b503a878b.jpeg" alt="PDB-1の完成作品" width="1254" height="1254" fetchpriority="high"></figure>
+<dl class="specs" aria-label="主要仕様"><div class="spec spec-type"><dt>TYPE</dt><dd class="">power</dd></div><div class="spec spec-size"><dt>SIZE</dt><dd class="technical-value">180 × 238 mm</dd></div><div class="spec spec-power"><dt>POWER</dt><dd class="technical-value">DC power distribution / exhibition source: 5V MAIN</dd></div><div class="spec spec-parts"><dt>PARTS</dt><dd class="technical-value">WAGO SPL-2, red / blue busbar terminal blocks, control box, toggle switch, green LED</dd></div></dl>
+</header>
+<nav class="contents" aria-label="ページ内の目次"><a href="#about">ABOUT</a><a href="#how-it-works">HOW IT WORKS</a><a href="#build-notes">BUILD NOTES</a><a href="#technical-notes">TECHNICAL NOTES</a><a href="#wiring-details">WIRING DETAILS</a><a href="#more-photos">MORE PHOTOS</a></nav>
+<div class="tier understand"><p class="tier-label">UNDERSTAND / 構成と制作</p><section class="section prose" id="about"><h2><span class="chapter-kicker">ABOUT</span><span class="chapter-title">この作品について</span></h2><p>シリーズの作品が増えるほど、個別の電源とケーブルも増えていきました。そこで電源を隠すのではなく、分配そのものを一枚の作品として見せる方向へ切り替えました。JUNK YARDでは現在、MO-1、IM-1、volt-1へつながる5V MAINの起点として扱っています。</p></section><section class="section overview" id="how-it-works"><h2><span class="chapter-kicker">HOW IT WORKS</span><span class="chapter-title">仕組み</span></h2><p>5V電源をコントロールボックスへ入れ、トグルスイッチと緑LEDを通して端子台へ送り、そこからバスバーへ分配し、各作品へはSPL-2という着脱できる接続口から出します。配線や端子を箱の中へ隠さず、電気の流れが表面で追える構成です。</p></section><section class="section story" id="build-notes"><h2><span class="chapter-kicker">BUILD NOTES</span><span class="chapter-title">制作の判断と試行</span></h2><ol class="story-sequence"><li><article class="story"><header class="story-heading"><span class="story-number" aria-hidden="true">01</span><h3>電源の裏方を、作品にする</h3></header><dl class="record"><div class="record-row record-reason"><dt>判断の理由</dt><dd>作品ごとに5V電源を用意すると、ACアダプタや配線が増え、シリーズ全体として扱いにくくなりました。</dd></div><div class="record-row record-trial"><dt>試行・確認</dt><dd>一つの電源から複数作品へ給電する方法を検討し、端子台やバスバー、接続コネクタを一枚の背板へ仮配置しました。</dd></div><div class="record-row record-change"><dt>変更</dt><dd>給電機能を箱の中へ隠さず、端子と配線を表面へ出した配電盤として構成しました。</dd></div><div class="record-row record-judgement"><dt>結論</dt><dd>便利な電源設備をシリーズの外側に置かず、PDB-1という一つの作品として組み込みました。</dd></div></dl></article></li><li><article class="story"><header class="story-heading"><span class="story-number" aria-hidden="true">02</span><h3>デイジーチェーンをやめ、分配と接続を分ける</h3></header><dl class="record"><div class="record-row record-reason"><dt>判断の理由</dt><dd>初期案ではWAGOを数珠つなぎにして電源を送る構成を考えていましたが、配線経路と接続口の役割が混ざっていました。</dd></div><div class="record-row record-trial"><dt>試行・確認</dt><dd>下部端子台、バスバー、SPL-2を使う構成を仮置きし、+とGNDをどこでまとめ、どこから各作品へ出すかを整理しました。</dd></div><div class="record-row record-change"><dt>変更</dt><dd>入力を端子台で受け、赤と青のバスバーで電源ラインを分配し、SPL-2を各作品への接続口として並べる構成へ変更しました。</dd></div><div class="record-row record-judgement"><dt>結論</dt><dd>電源を分ける場所と、作品を抜き差しする場所を分離し、表面を見ても流れを追いやすい構成にしました。</dd></div></dl></article></li><li><article class="story"><header class="story-heading"><span class="story-number" aria-hidden="true">03</span><h3>SPL-2は分岐器ではなかった</h3></header><dl class="record"><div class="record-row record-reason"><dt>判断の理由</dt><dd>当初はSPL-2を、1本の入力から2本へ分岐できる部品として想定していました。</dd></div><div class="record-row record-trial"><dt>試行・確認</dt><dd>導通を確認すると、内部は入力A→出力A、入力B→出力Bの1対1パススルーで、内部で分岐していないことが分かりました。</dd></div><div class="record-row record-change"><dt>変更</dt><dd>SPL-2に分岐を任せるのをやめ、分配はバスバー側で行い、SPL-2は着脱用の接続口として使うことにしました。</dd></div><div class="record-row record-judgement"><dt>結論</dt><dd>部品の役割を実測で切り分け、想定と違った部品も用途を変えてそのまま活かしました。</dd></div></dl></article></li><li><article class="story"><header class="story-heading"><span class="story-number" aria-hidden="true">04</span><h3>接着するより、外せるようにする</h3></header><dl class="record"><div class="record-row record-reason"><dt>判断の理由</dt><dd>SPL-2をエポキシで固定する案では、硬いレバーを操作するたびに背板から剥がす方向の力がかかりました。</dd></div><div class="record-row record-trial"><dt>試行・確認</dt><dd>ニコイチ接着したSPL-2を実際に扱い、ケーブルの抜き差しとレバー操作で固定部へ負荷がかかることを確認しました。</dd></div><div class="record-row record-change"><dt>変更</dt><dd>背板とSPL-2の間をマジックテープによる脱着式へ変更し、単体でも位置を変えられるようにしました。</dd></div><div class="record-row record-judgement"><dt>結論</dt><dd>固定強度だけでなく、展示中の交換や配線変更まで考え、外せることを完成条件にしました。</dd></div></dl></article></li></ol></section></div>
+<div class="tier deeper"><p class="tier-label">DIG DEEPER / 技術と記録</p><section class="section technical" id="technical-notes"><h2><span class="chapter-kicker">TECHNICAL NOTES</span><span class="chapter-title">技術の記録</span></h2><article class="technical-item"><h3>配線色も配電盤の見た目に寄せる</h3><p>入力側を赤、GNDを青、出力側の+ラインを黄色として整理しました。一般的な電子工作の赤/黒だけに寄せず、端子台や露出配線を含めて配電盤らしい見え方を作っています。</p></article><article class="technical-item"><h3>COMPO-1だけは5V MAINにつながない</h3><p>COMPO-1は同じDC形状でも9V PDの独立系なので、5V MAINへ接続しません。</p></article></section><section class="section wiring" id="wiring-details"><h2 class="sr-only">WIRING DETAILS / 配線の記録</h2><details><summary><span class="chapter-kicker">WIRING DETAILS</span><span class="wiring-title">配線の記録</span></summary><ul><li>5V電源 → コントロールボックス → F6端子台 → 下部端子台 → 赤/青バスバー → SPL-2接続口、という流れで分配します。</li><li>コントロールボックスはDC入力、トグルスイッチ、緑LEDをまとめた構成です。制作時の単体確認では5.46V出力、緑LED点灯、スイッチ動作を確認しています。</li><li>緑LEDは970Ωの抵抗を介して点灯させ、インジケーターとして見える一方で主張しすぎない明るさへ落としました。</li></ul></details></section><section class="section" id="more-photos"><h2><span class="chapter-kicker">MORE PHOTOS</span><span class="chapter-title">制作写真</span></h2><div class="gallery"><figure><img src="https://assets.yzrswork.com/junkyard/2026/works/pdb-1/archive/2eb13f14e537.jpg" alt="SPL-2を二つずつエポキシで接着している作業台。" width="1920" height="1440" loading="lazy"><figcaption>SPL-2を接着して固定する案を試していた段階。後に脱着式へ変更した。</figcaption></figure><figure><img src="https://assets.yzrswork.com/junkyard/2026/works/pdb-1/archive/cd6994214205.jpg" alt="背板側に帯状の面ファスナーを貼った状態。" width="1920" height="1440" loading="lazy"><figcaption>背板に面ファスナーを貼り、端子を付け外しできる構成へ変更した。</figcaption></figure><figure><img src="https://assets.yzrswork.com/junkyard/2026/works/pdb-1/archive/9f9f7b60e845.jpg" alt="開いたコントロールボックス内部のスイッチ・抵抗・配線。" width="1920" height="1440" loading="lazy"><figcaption>DC入力、スイッチ、LEDと抵抗を収めたコントロールボックスの内部。</figcaption></figure></div></section></div>
+<a class="note-link" href="https://note.com/yzrswork/n/nf10af42494eb"><span class="chapter-kicker">RELATED NOTE</span><span>noteで制作記事を読む</span></a>
+<nav class="page-nav" aria-label="作品間の移動"><a href="/junkyard/works/compo-1/" aria-label="PREV / COMPO-1">PREV</a><a href="/junkyard/" aria-label="INDEX / 作品一覧">INDEX</a><a href="/junkyard/works/im-1/" aria-label="NEXT / IM-1">NEXT</a></nav>
+  </main>
+  <footer class="zine-site-footer"><p><strong>や印工務店</strong> 作る。直す。測って確かめる。</p><nav aria-label="フッター"><a href="/">工房トップ</a><a href="/junkyard/">JUNK YARD 2026</a><a href="/about/">工房案内</a><a href="/privacy/">プライバシー</a><a href="https://forms.gle/y3zyPFtuNh8qpj18A">問い合わせ</a></nav></footer>
 </body>
 </html>

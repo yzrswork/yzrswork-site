@@ -32,6 +32,12 @@
 - [ねじ下穴ナビ](https://apps.yzrswork.com/neji/): M3からM8のタップ下穴、ボルトの通し穴、木ねじの下穴の径を、ねじのサイズから表示する。
 - [塗れるくん](https://apps.yzrswork.com/nurerukun/): 住所から、今日や数日先にDIY塗装ができるかを気温、湿度、露点、降水、風で判定する。
 
+## 作ったもの（JUNK YARD 2026）
+
+- [JUNK YARD 2026 — 9作品の制作アーカイブ](https://yzrswork.com/junkyard/): 展示「JUNK YARD 2026」の9作品を、写真と仕様、制作の判断と試行、技術の記録で読める一覧。
+- [volt-1 廃腕時計電圧計](https://yzrswork.com/junkyard/works/volt-1/): 壊れた腕時計のケースに小型電圧計を収め、展示の5V電源を表示する作品。
+- [IM-1 インフィニティミラー](https://yzrswork.com/junkyard/works/im-1/): 深いフォトフレームにインフィニティミラーを組み込み、前面ガラスを傾けて反射を曲げた作品。
+
 ## YZRS Times
 
 - [YZRS Times](https://yzrswork.com/times/): AI編集の朝刊と昼刊。電子工作、自作PC、AI、テックを中心に、国内外の記事をAIが要約し、元記事へリンクする。
