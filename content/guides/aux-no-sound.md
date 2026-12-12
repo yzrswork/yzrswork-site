@@ -17,7 +17,7 @@ has_measurements: true
 has_failure_examples: true
 status: editorial-draft
 date_published: "2026-11-10"
-date_modified: "2026-11-26"
+date_modified: "2026-12-12"
 ---
 
 # Bluetoothは鳴るのにAUXだけ無音 — 3.5mmジャックの挿入検出DETをテスターで切り分ける
@@ -94,3 +94,7 @@ L / R / GNDが正しくつながっていても、機器側がDETを見て入力
 - [Fix-it の「AUXだけ鳴らない」ツリー](https://apps.yzrswork.com/fixit/?yzrs_ref=auxguide-fixit#aux-no-sound)：切り分けの手順を順番に進められます。
 - [はじめての電子工作 スターターガイド](/guides/hajimete-no-denshi-kousaku-starter-guide/)：テスターの選び方はこちら。
 - [Bluetoothは鳴るのにAUXは無音。YS-AP50Lの挿入検出DETを追った話（note）](https://note.com/yzrswork/n/n4ca2e1ba5b8e)：DETを追った元の記事。
+
+## 関連ガイド
+
+- [はじめての電子工作 スターターガイド — 部品はどこで買う？工具は何から？](/guides/hajimete-no-denshi-kousaku-starter-guide/)：テスターの選び方や、工具・部品を最初に揃える順番をまとめた基礎ガイドです。
