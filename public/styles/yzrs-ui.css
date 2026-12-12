@@ -38,6 +38,7 @@ body.yzrs-ui {
   text-rendering: optimizeLegibility;
   background: var(--yzrs-paper);
   color: var(--yzrs-ink);
+  font-family: var(--yzrs-sans);
 }
 
 /* 共通の部品。等幅英字の小見出し(テラコッタ)、主ボタン(ブルーグレー)、強調リンク(テラコッタ) */
