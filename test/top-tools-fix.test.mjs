@@ -38,6 +38,12 @@ test('#fix section sits between the hero and the toolbox and links five troubles
   ]);
 });
 
+test('#guides section lists the AUX guide as a home-fix-row link to /guides/aux-no-sound/', () => {
+  const section = top.match(/<section [^>]*id="guides"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section, '#guides section exists');
+  assert.match(section, /<li class="home-fix-row"><a href="\/guides\/aux-no-sound\/">/);
+});
+
 test('hero meta counts the 13 tools', () => {
   assert.match(top, /<p class="home-meta">13 TOOLS ・ 登録不要/);
   assert.doesNotMatch(top, /9 TOOLS/);

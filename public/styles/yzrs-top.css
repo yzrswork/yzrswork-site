@@ -109,6 +109,7 @@ body.yzrs-ui { margin: 0; background: var(--yzrs-paper); }
 .yzrs-top .home-guide-copy { padding: 32px; }
 .yzrs-top .home-guide h3 { margin: 8px 0 8px; font-size: 21px; }
 .yzrs-top .home-guide .home-meta { margin-top: 16px; }
+.yzrs-top .home-guide-list { margin-top: 16px; }
 .yzrs-top .home-guide p:not(.home-kicker):not(.home-meta) { margin: 0; color: var(--yzrs-ink-soft); font-size: 14px; }
 .yzrs-top .home-actions { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
 
