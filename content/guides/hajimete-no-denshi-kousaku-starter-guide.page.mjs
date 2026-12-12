@@ -65,19 +65,13 @@ export default {
   summaryBox: {
     beforeHeadingId: 'audience',
     title: '最初にそろえる道具',
-    lead: 'この記事で「必須」にした4点です。迷ったら、まずここから。',
+    lead: 'この記事で「必須」にした道具です。迷ったら、まずここから。',
     items: [
       {
         key: 'hakko-fx600a',
         name: 'HAKKO FX600A 温調はんだごて',
         why: '温度を調整できるペン型です。「とりあえず安いやつ」で始めると、すぐ温調が欲しくなります。経験済みです。',
         href: 'https://amzn.to/4eJVEsi',
-      },
-      {
-        key: 'hakko-fh300-81',
-        name: 'HAKKO FH300-81 こて台',
-        why: 'FX600Aに合うこて台です。熱いこての置き場所は、こてと一緒に最初からそろえると楽です。',
-        href: 'https://amzn.to/4aUJzzh',
       },
       {
         key: 'engineer-ns-04',
