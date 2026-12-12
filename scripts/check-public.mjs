@@ -257,6 +257,11 @@ const rootAppRoutes = [
   ['/pinout/', 'home-tool-pinout'],
   ['/neji/', 'home-tool-neji'],
   ['/fixit/', 'home-fix-all'],
+  ['/fixit/yahoo-mail/', 'home-fix-yahoo-mail'],
+  ['/fixit/win-share/', 'home-fix-win-share'],
+  ['/fixit/pc-boot/', 'home-fix-pc-boot'],
+  ['/fixit/obsidian-sync/', 'home-fix-obsidian-sync'],
+  ['/fixit/aux-no-sound/', 'home-fix-aux-no-sound'],
   ['/', 'home-all-tools'],
   ['/', 'home-footer-tools'],
 ];
