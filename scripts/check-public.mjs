@@ -42,7 +42,7 @@ const WORKS = [
     legacyAssetSize: 190049,
     legacyAssetSha256: 'c5fe94b74d733f28fc181666364f5f1f97493f49e8df71d445c0a6c1e12dbac5',
     noteUrl: 'https://note.com/yzrswork/n/n1d2d7c27e061',
-    imageRatio: 'aspect-ratio: 3 / 4;',
+    imageSize: 'width="1086" height="1448"',
   },
   {
     name: 'COMPO-1',
@@ -53,7 +53,7 @@ const WORKS = [
     legacyAssetSize: 1724324,
     legacyAssetSha256: 'baf5f55b7510ee672a31d372ea20a4d3bb6e0c39190489e058373d259755ec2a',
     noteUrl: 'https://note.com/yzrswork/n/n7ed9240f28cd',
-    imageRatio: 'aspect-ratio: 4 / 3;',
+    imageSize: 'width="1448" height="1086"',
   },
   {
     name: 'PDB-1',
@@ -64,7 +64,7 @@ const WORKS = [
     legacyAssetSize: 216676,
     legacyAssetSha256: 'ff7b503a878ba7f1825c471cb29bc029e362bb227a456a270fd4ef13979ade76',
     noteUrl: 'https://note.com/yzrswork/n/nf10af42494eb',
-    imageRatio: 'aspect-ratio: 1 / 1;',
+    imageSize: 'width="1254" height="1254"',
     requiredText: ['PDB-1', '配電盤', '180 × 238 mm', 'DC power distribution / exhibition source: 5V MAIN', 'WAGO SPL-2'],
   },
   {
@@ -76,8 +76,8 @@ const WORKS = [
     legacyAssetSize: 228878,
     legacyAssetSha256: '550747b4448ba4cd65654f9654ce7311826d80c97eca5bc24d272b1f0214bbd6',
     noteUrl: 'https://note.com/yzrswork/n/n546adc606ab9',
-    imageRatio: 'aspect-ratio: 4 / 3;',
-    requiredText: ['IM-1', 'インフィニティミラー', '120 × 165 mm', '5V / DC 5.5×2.1mm center positive', 'Digispark (ATtiny85)', '前面ガラスを約10度傾けた', 'Arduino Nanoはハーフミラーに映り込むためDigispark（ATtiny85）へ変更しました。内壁を黒にして余計な乱反射を抑え、3ポジションSWのフローティング問題に詰まった結果、2ポジションの演出へ絞るようにしています。'],
+    imageSize: 'width="1448" height="1086"',
+    requiredText: ['IM-1', 'インフィニティミラー', '120 × 165 mm', '5V / DC 5.5×2.1mm center positive', 'Digispark (ATtiny85)', '前面ガラスを約10度傾けた', 'Arduino NanoからDigispark（ATtiny85）へ変更し'],
   },
 ];
 const pages = ['index.html', 'about/index.html', 'privacy/index.html', MAKERS_BENCH_EN, REPAIR_EN, SALVAGE_EN, GUIDE, AUX_GUIDE, LP, ...WORKS.map(({ page }) => page)];
@@ -516,7 +516,8 @@ for (const spec of WORKS) {
   const work = htmlByPage.get(spec.page);
   for (const [label, expected] of [
     [`${spec.name}のnote URL`, `href="${spec.noteUrl}"`],
-    [`${spec.name}の画像表示比率`, spec.imageRatio],
+    // 公式写真は切り取らず、元の縦横比のまま出す（e-ZINE 由来の公開版、2026-12-13）。
+    [`${spec.name}の公式写真の縦横`, spec.imageSize],
   ]) if (!work.includes(expected)) errors.push(`${label}がない`);
   if (spec.assetUrl) {
     if (!work.includes(`src="${spec.assetUrl}"`)) errors.push(`${spec.name}のR2画像参照がない`);

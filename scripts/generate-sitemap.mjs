@@ -9,11 +9,7 @@ const PUBLIC = join(ROOT, 'public');
 // indexable（noindex なし・canonical が自分自身）だが、sitemap に載せないページ。
 // 追加・削除するときは、ページ側の robots / canonical と合わせること。
 export const EXCLUDE_FROM_SITEMAP = new Set([
-  // owner decision pending (2026-12-13): 本文520〜640字の薄い作品ページ。育てるか noindex にするかを owner が決めるまで sitemap に入れない。
-  '/junkyard/works/spev-1/',
-  '/junkyard/works/string-1/',
-  '/junkyard/works/volt-1/',
-  '/junkyard/works/yzrs-neon/',
+  // JUNK YARD の作品ページは 2026-12-13 Owner 判断で e-ZINE の内容から作り直したので sitemap に戻した。lab の試作ページだけ外す。
   '/junkyard/lab/pdb-1/',
 ]);
 

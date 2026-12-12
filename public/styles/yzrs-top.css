@@ -124,6 +124,7 @@ body.yzrs-ui { margin: 0; background: var(--yzrs-paper); }
 /* 作品は工業製品カタログ風: 細い枠の正方形写真と、下に罫線付きの等幅キャプション */
 .yzrs-top .home-works { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .yzrs-top .home-works a { display: block; text-decoration: none; }
+.yzrs-top .home-works-all { margin-top: 16px; }
 .yzrs-top .home-works img { display: block; width: 100%; height: auto; border: 1px solid var(--yzrs-line-strong); background: #11161f; }
 .yzrs-top .home-work-cap { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--yzrs-line-strong); font: 500 12px/1.6 var(--yzrs-mono); letter-spacing: 0.1em; }
 .yzrs-top .home-work-cap span { color: var(--yzrs-muted); font-weight: 400; }
