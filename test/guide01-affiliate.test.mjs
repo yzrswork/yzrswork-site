@@ -181,3 +181,12 @@ test('public/analytics.js sends affiliate_click for amazon.co.jp, www.amazon.co.
     page_path: '/guides/x/',
   });
 });
+
+test('Guide 01 summary box lists only tools the Owner uses: FH300-81 is out, FX600A stays (2026-12-13)', () => {
+  const box = summaryBox(readFileSync(GUIDE01_HTML, 'utf8'));
+  assert.ok(box, 'Guide 01 has no <aside class="pick-box">');
+  assert.ok(!box.includes('FH300'), 'FH300-81 is not a used tool');
+  assert.ok(!box.includes('https://amzn.to/4aUJzzh'), 'FH300-81 link removed from the box');
+  assert.ok(box.includes('HAKKO FX600A'), 'FX600A stays as the first pick');
+  assert.ok(!/必須」にした4点/.test(box), 'lead no longer counts 4 items');
+});
