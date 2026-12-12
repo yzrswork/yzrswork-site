@@ -2,6 +2,7 @@
 schema_version: 1
 slug: aux-no-sound
 title: "Bluetoothは鳴るのにAUXだけ無音 — 3.5mmジャックの挿入検出DETをテスターで切り分ける"
+seo_title: "BluetoothアンプでAUXだけ音が出ない原因と切り分け"
 description: "Bluetoothは鳴るのに3.5mm AUX入力だけ無音のとき、純正AUX INでは鳴るのに外部ジャックでは鳴らないなら、挿入検出DETの配線が抜けている可能性があります。テスターでDET-GND間の導通をプラグの有無で確かめる切り分け手順をまとめました。"
 article_type: troubleshooting-guide
 difficulty: basic

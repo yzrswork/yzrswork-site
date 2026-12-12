@@ -2,6 +2,7 @@
 schema_version: 1
 slug: hajimete-no-denshi-kousaku-starter-guide
 title: "はじめての電子工作 スターターガイド — 部品はどこで買う？工具は何から？をまとめました"
+seo_title: "はじめての電子工作：最初にそろえる工具と部品の買い方"
 description: "電子工作を始めたいけど何をどこで買えばいいかわからない人向けに、部品の調達先の使い分け、最初に買うべき工具の順番、消耗品と部品ストックの揃え方をひとつの記事にまとめました。全部一気に揃える必要はありません。"
 article_type: beginner-guide
 difficulty: first
