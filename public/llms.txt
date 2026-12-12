@@ -7,11 +7,42 @@
 - [はじめての電子工作 スターターガイド — 部品はどこで買う？工具は何から？をまとめました](https://yzrswork.com/guides/hajimete-no-denshi-kousaku-starter-guide/): 部品の調達先の使い分け、最初に買う工具の順番、消耗品と部品ストックの揃え方をひとつの記事にまとめたガイド。
 - [Bluetoothは鳴るのにAUXだけ無音 — 3.5mmジャックの挿入検出DETをテスターで切り分ける](https://yzrswork.com/guides/aux-no-sound/): Bluetoothは鳴るのに外部AUX入力だけ無音のとき、挿入検出DETの導通をテスターで確かめる切り分け手順。
 
+## 困りごとの切り分け（直し方ナビ）
+
+- [直し方ナビ（Fix-it）](https://apps.yzrswork.com/fixit/): よくあるトラブルを質問に答えるだけで切り分ける診断ナビ（BluetoothアンプのAUX無音を含む）。
+- [iPhoneでYahoo!メールが急に使えないときの切り分け手順](https://apps.yzrswork.com/fixit/yahoo-mail/): 「パスワードが正しくありません」と出るときの、IMAP・SMTP設定の確認順。
+- [BluetoothアンプでAUXだけ音が出ないときの切り分け手順](https://apps.yzrswork.com/fixit/aux-no-sound/): Bluetoothは鳴るのにAUX INは無音のときの確認順（YS-AP50Lなどのアンプ基板）。
+- [Windows11 24H2で共有フォルダに繋がらないときの切り分け手順](https://apps.yzrswork.com/fixit/win-share/): 共有トラブルを安全な確認順で切り分ける。
+- [自作PCが起動しない／ビープ音が鳴るときの切り分け手順](https://apps.yzrswork.com/fixit/pc-boot/): 電源は入るのに画面が出ない、ビープ音で止まるときの確認順。
+- [iPhoneのObsidianがiCloudで同期できないときの切り分け手順](https://apps.yzrswork.com/fixit/obsidian-sync/): 「Store in iCloud」が押せない、保管庫が入れ子になるときの確認順。
+
+## 道具箱
+
+- [道具箱の一覧](https://apps.yzrswork.com/): 電子工作、自作PC、DIY・模型の作業中に使うWebツールの一覧。登録不要でブラウザだけで動く。
+- [装備ナビ](https://apps.yzrswork.com/kit/): 電子工作の工具と部品ストックをステップ別に確かめ、必要な物だけの買い物リストにまとめる。
+- [工房の電卓](https://apps.yzrswork.com/bench/): オームの法則、LEDの抵抗、カラーコード、555、電池の持ち時間を計算するオフライン対応の計算ツール集。
+- [配線ナビ（初級）](https://apps.yzrswork.com/haisen/): ジャック、スイッチ、可変抵抗、LED、ダイオードなどの端子と極性を色分けで示し、テスターでの確かめ方を添えた早見。
+- [はんだ付けナビ](https://apps.yzrswork.com/handa/): 鉛入りと鉛フリーのこて先温度、イモはんだやブリッジなどのトラブル診断、道具の選び方。
+- [ピンアサインナビ](https://apps.yzrswork.com/pinout/): Raspberry Pi 3 Model B、Arduino Uno R3互換、classic ESP32のピン情報を色分けで表示。公式資料へのリンクつき。
+- [自作PC 構成プランナー](https://apps.yzrswork.com/build/): CPUソケットからDDR規格、用途からメモリ容量、GPUから電源容量の目安までを順に決める。
+- [USB-C見分けナビ](https://apps.yzrswork.com/usbc/): ケーブルの型番や表記から、給電の上限、転送速度、映像出力、Thunderboltへの対応を公式資料で確かめる。
+- [HDD選びナビ](https://apps.yzrswork.com/hdd/): Western DigitalのHDDを用途から色で絞り、型番からCMRかSMRかを確かめる。
+- [メモリ選びナビ](https://apps.yzrswork.com/mem/): ソケットからDDR規格を確かめ、用途から容量を選び、2枚構成で組むための選び方。
+- [接着剤選びナビ](https://apps.yzrswork.com/glue/): くっつけたい素材を2つ選ぶと、接着剤のタイプと注意点が分かる。素材の見分け方つき。
+- [ねじ下穴ナビ](https://apps.yzrswork.com/neji/): M3からM8のタップ下穴、ボルトの通し穴、木ねじの下穴の径を、ねじのサイズから表示する。
+- [塗れるくん](https://apps.yzrswork.com/nurerukun/): 住所から、今日や数日先にDIY塗装ができるかを気温、湿度、露点、降水、風で判定する。
+
+## YZRS Times
+
+- [YZRS Times](https://yzrswork.com/times/): AI編集の朝刊と昼刊。電子工作、自作PC、AI、テックを中心に、国内外の記事をAIが要約し、元記事へリンクする。
+
+## English
+
+- [USB boost cable repair: 5V and 7V recovered, two fans still stopped at 9V](https://yzrswork.com/en/builds/usb-boost-cable-repair/): A repair record with measurements, unknowns, and the decision to stop troubleshooting.
+- [volt-1: a broken digital watch turned into a tiny 5V voltmeter](https://yzrswork.com/en/builds/volt-1/): A build record with mounting, retention, a broken drill bit, and bounded tests.
+- [Maker's Bench (English pilot)](https://yzrswork.com/en/tools/makers-bench/): Scope, validation status, limits, and technical sources of the English Maker's Bench.
+
 ## 工房
 
 - [工房案内](https://yzrswork.com/about/): 運営者情報、サイト運営の目的、問い合わせ、広告・Amazonアソシエイト関連表記。
 - [プライバシーポリシー](https://yzrswork.com/privacy/): アクセス解析、広告配信、ブラウザ保存データ、外部リンクに関するプライバシーポリシー。
-
-## 道具箱
-
-- [直し方ナビ（Fix-it）](https://apps.yzrswork.com/fixit/): よくあるトラブルを質問に答えるだけで切り分ける診断ナビ（BluetoothアンプのAUX無音を含む）。
