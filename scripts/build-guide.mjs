@@ -23,14 +23,23 @@ function renderPlain(text) {
     .replace(/`([^`]+)`/g, '<code>$1</code>');
 }
 
+function isAmazonHref(href) {
+  if (!/^https?:\/\//.test(href)) return false;
+  const host = new URL(href).hostname.toLowerCase();
+  return host === 'amzn.to' || host === 'amazon.co.jp' || host.endsWith('.amazon.co.jp') || host === 'amazon.com' || host.endsWith('.amazon.com');
+}
+
 function linkAttributes(href) {
   if (!/^https?:\/\//.test(href)) return '';
+  if (isAmazonHref(href)) return ' target="_blank" rel="sponsored nofollow noopener"';
   const host = new URL(href).hostname.toLowerCase();
-  if (host === 'amzn.to' || host === 'amazon.co.jp' || host.endsWith('.amazon.co.jp') || host === 'amazon.com' || host.endsWith('.amazon.com')) {
-    return ' target="_blank" rel="sponsored nofollow noopener"';
-  }
   if (host === 'apps.yzrswork.com') return ' target="_blank" rel="noopener"';
   return ' target="_blank" rel="noopener noreferrer"';
+}
+
+// Amazon へのリンクの直前に置く「広告」表示。全ガイドの本文・枠に共通で付く（ガイドごとに手で書かない）。
+function adLabelHtml(href) {
+  return isAmazonHref(href) ? '<span class="ad-label" data-ad-label>広告</span>' : '';
 }
 
 function renderInline(text) {
@@ -45,10 +54,10 @@ function renderInline(text) {
     } else if (token.startsWith('[')) {
       const parsed = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
       html += parsed
-        ? `<a href="${escapeHtml(parsed[2])}"${linkAttributes(parsed[2])}>${renderPlain(parsed[1])}</a>`
+        ? `${adLabelHtml(parsed[2])}<a href="${escapeHtml(parsed[2])}"${linkAttributes(parsed[2])}>${renderPlain(parsed[1])}</a>`
         : renderPlain(token);
     } else {
-      html += `<a href="${escapeHtml(token)}"${linkAttributes(token)}>${escapeHtml(token)}</a>`;
+      html += `${adLabelHtml(token)}<a href="${escapeHtml(token)}"${linkAttributes(token)}>${escapeHtml(token)}</a>`;
     }
     cursor = match.index + token.length;
   }
@@ -164,9 +173,25 @@ function parseBlocks(rawBody, headingIds) {
   return blocks;
 }
 
+const PRODUCT_KEY_PATTERN = /^[a-z0-9][a-z0-9._-]{0,80}$/;
+
+// 記事冒頭の「最初にそろえる道具」枠。各商品の URL は本文 Markdown に既にあるものだけを使う（buildGuide で確認する）。
+function renderSummaryBox(box, body) {
+  const items = box.items.map((item) => {
+    if (!PRODUCT_KEY_PATTERN.test(item.key)) throw new Error(`summaryBox の key が不正: ${item.key}`);
+    if (!isAmazonHref(item.href)) throw new Error(`summaryBox の商品リンクが Amazon ではありません: ${item.href}`);
+    if (!body.includes(item.href)) throw new Error(`summaryBox の URL が本文に見つかりません: ${item.href}`);
+    return `<li class="pick-item"><p class="pick-name">${escapeHtml(item.name)}</p><p class="pick-why">${escapeHtml(item.why)}</p><p class="pick-action">${adLabelHtml(item.href)}<a class="pick-button" href="${escapeHtml(item.href)}" data-product-key="${item.key}"${linkAttributes(item.href)}>Amazonで詳細を見る</a></p></li>`;
+  });
+  const shelfHref = box.shelf.href;
+  if (!/^https:\/\/apps\.yzrswork\.com\//.test(shelfHref)) throw new Error(`summaryBox の shelf は apps の URL である必要があります: ${shelfHref}`);
+  return `<aside class="pick-box" aria-labelledby="pick-title"><h2 class="pick-title" id="pick-title">${escapeHtml(box.title)}</h2><p class="pick-lead">${escapeHtml(box.lead)}</p><ul class="pick-list">${items.join('')}</ul><p class="pick-shelf"><a href="${escapeHtml(shelfHref)}"${linkAttributes(shelfHref)}>${escapeHtml(box.shelf.text)}</a></p></aside>`;
+}
+
 function renderArticle(blocks, images, imageConfig, slug) {
   const imageMap = new Map(images.map((image) => [image.id, image]));
   return blocks.map((block) => {
+    if (block.kind === 'raw') return block.html;
     if (block.kind === 'heading') {
       const level = Math.min(Math.max(block.level, 2), 4);
       return `<h${level} id="${escapeHtml(block.id)}">${renderInline(block.text)}</h${level}>`;
@@ -295,6 +320,21 @@ a{color:var(--clay-text);text-underline-offset:3px}
 .affiliate{margin-top:56px;padding:20px 24px;border:1px solid var(--line);border-radius:12px;background:var(--paper-deep)}
 .affiliate h2{margin:0 0 8px;padding:0;border:0;background:none;color:var(--clay-text);font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .affiliate p{margin:8px 0;font-size:13px}
+.ad-label{display:inline-block;margin-right:6px;padding:0 6px;border:1px solid var(--line-strong);border-radius:4px;background:var(--card);color:var(--muted);font:500 11px/20px var(--mono);letter-spacing:.04em;white-space:nowrap;vertical-align:middle}
+.article-body .pick-box{margin:0 0 40px;padding:20px;border:1px solid var(--line-strong);border-radius:12px;background:var(--paper)}
+.article-body .pick-box .pick-title{margin:0 0 8px;padding:0;border:0;color:var(--ink);font-size:18px;line-height:1.5;font-weight:700}
+.article-body .pick-box .pick-lead{margin:0 0 16px;font-size:14px;line-height:1.7;color:var(--muted)}
+.article-body .pick-box .pick-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.article-body .pick-box .pick-list li+li{margin-top:0}
+.article-body .pick-box .pick-item{padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--raised)}
+.article-body .pick-box .pick-name{margin:0;color:var(--ink);font-size:16px;font-weight:700;line-height:1.5}
+.article-body .pick-box .pick-why{margin:4px 0 12px;font-size:14px;line-height:1.7;color:var(--muted)}
+.article-body .pick-box .pick-action{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0}
+.article-body .pick-box .pick-action .ad-label{margin-right:0}
+.article-body .pick-box a.pick-button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--sub);color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+.article-body .pick-box a.pick-button:hover{background:var(--sub-deep)}
+.article-body .pick-box .pick-shelf{margin:16px 0 0;font-size:14px}
+.article-body .pick-box .pick-shelf a{font-weight:700}
 .site-footer{display:grid;grid-template-columns:1fr auto;gap:24px;padding:32px var(--gut);border-top:1px solid var(--line);background:var(--raised)}
 .footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 8px;font-size:13px}
 .footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--clay-text)}
@@ -376,6 +416,11 @@ async function buildGuide(slug) {
   const { frontmatter, body } = splitSource(readFileSync(source, 'utf8'));
   checkGuideDates(slug, frontmatter);
   const blocks = parseBlocks(body, page.headingIds ?? {});
+  if (page.summaryBox) {
+    const index = blocks.findIndex((block) => block.kind === 'heading' && block.id === page.summaryBox.beforeHeadingId);
+    if (index < 0) throw new Error(`${slug}.page.mjs の summaryBox.beforeHeadingId が見つかりません`);
+    blocks.splice(index, 0, { kind: 'raw', html: renderSummaryBox(page.summaryBox, body) });
+  }
   const toc = blocks.filter((block) => block.kind === 'heading' && (block.level === 2 || (page.tocIncludesSteps === true && block.text.startsWith('STEP'))));
   const article = renderArticle(blocks, images, imageConfig, slug);
 
