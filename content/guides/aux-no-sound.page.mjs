@@ -1,6 +1,6 @@
 // AUXだけ無音の切り分けガイド（aux-no-sound）の表示設定。scripts/build-guide.mjs が読む。
 export default {
-  headingIds: { '症状': 'symptoms', '原因候補': 'causes', '何を測るか': 'what-to-measure', '使う道具': 'tools', '関連する実測': 'measurements', '次に読む': 'next' },
+  headingIds: { '症状': 'symptoms', '原因候補': 'causes', '何を測るか': 'what-to-measure', '使う道具': 'tools', '関連する実測': 'measurements', '次に読む': 'next', '関連ガイド': 'related-guides' },
   // no `images` key (image-less guide)
   toolboxRef: 'auxguide-toolbox',
   breadcrumbs: '<a href="/">や印工務店</a> ／ <a href="/#guides">Guide</a> ／ AUXだけ無音の切り分け',

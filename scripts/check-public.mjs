@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { EXCLUDE_FROM_SITEMAP, checkSitemapAgainstPages, scanIndexablePages } from './generate-sitemap.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const PUBLIC = join(ROOT, 'public');
@@ -518,6 +519,8 @@ for (const url of [BASE + '/', TIMES_URL, `${BASE}/about/`, `${BASE}/privacy/`, 
   if (!sitemap.includes(`<loc>${url}</loc>`)) errors.push(`sitemapにURLがない: ${url}`);
 }
 if (sitemap.includes('/lp/electronics-starter/') || sitemap.includes('/evening.html')) errors.push('sitemapにnoindexまたはlegacy URLがある');
+// 双方向: indexable なページは sitemap かEXCLUDEのどちらかにあり、sitemap のURLは必ず indexable。
+for (const error of checkSitemapAgainstPages({ indexable: scanIndexablePages(PUBLIC), sitemapXml: sitemap, exclude: EXCLUDE_FROM_SITEMAP })) errors.push(`sitemap: ${error}`);
 
 const analytics = read('analytics.js');
 if (!/G-[A-Z0-9]+/.test(analytics)) errors.push('GA4 measurement IDがない');
@@ -643,6 +646,12 @@ if (!times.includes("'/data/latest.json'")) errors.push('Timesのlatest.json参�
 if (!times.includes("fetch('/data/index-manifest.json')")) errors.push('Timesのindex-manifest.json参照がない');
 if (times.includes('/evening.html')) errors.push('通常Timesにlegacy evening URL参照がある');
 if (times.includes('yzrsTimesForceDay') || times.includes("location.replace('/evening.html')")) errors.push('Timesに旧夜間リダイレクトが残っている');
+// Timesは索引させる（noindexなし・canonicalは /times/）。本文は静的な説明文と WebPage JSON-LD で何のページかを示す。
+if (/<meta name="robots"[^>]*noindex/i.test(times)) errors.push('Timesにnoindexがある');
+if (!times.includes('<p class="editor-comment">YZRS Timesは')) errors.push('Timesの静的な説明文がない');
+if (!jsonLdNodes(times).some((node) => node['@type'] === 'WebPage' && node.inLanguage === 'ja' && node.publisher?.['@id'] === ORG_ID)) errors.push('TimesのWebPage JSON-LDがない');
+if (!times.includes('<meta name="description" content="や印工務店のAI編集の朝刊・昼刊。')) errors.push('Timesのmeta descriptionが不一致');
+if (!read('privacy/index.html').includes('<title>プライバシーポリシー — や印工務店</title>')) errors.push('PrivacyのtitleがYZRS Timesのまま');
 
 const evening = uiHtmlByPage.get(EVENING);
 if (!evening.includes('<meta http-equiv="refresh" content="0; url=https://yzrswork.com/times/">')) errors.push('EveningのTimesリダイレクトがない');
