@@ -21,6 +21,12 @@
     yzrswork_apps: "/yzrswork/yzrswork_apps/",
     "yzrswork-site": "/yzrswork/yzrswork-site/",
   });
+  var AMAZON_HOSTS = Object.freeze({
+    "amazon.co.jp": true,
+    "www.amazon.co.jp": true,
+    "amzn.to": true,
+  });
+  var PRODUCT_KEY_PATTERN = /^[a-z0-9][a-z0-9._-]{0,80}$/i;
 
   document.addEventListener("click", function (event) {
     var target = event.target;
@@ -38,6 +44,18 @@
     var sourcePath = SOURCE_REPOSITORIES[sourceRepo];
     if (url.protocol === "https:" && url.hostname === "github.com" && sourcePath && url.pathname.startsWith(sourcePath)) {
       gtag("event", "source_link_click", { source_repo: sourceRepo });
+      return;
+    }
+
+    if (AMAZON_HOSTS[url.hostname] === true) {
+      var productKey = link.getAttribute("data-product-key") || "";
+      var linkType = url.pathname.indexOf("/dp/") !== -1 ? "product" : url.hostname === "amzn.to" ? "short" : "search";
+      gtag("event", "affiliate_click", {
+        app_name: "site",
+        item_key: PRODUCT_KEY_PATTERN.test(productKey) ? productKey : "unclassified",
+        link_type: linkType,
+        page_path: typeof location !== "undefined" ? location.pathname : "",
+      });
       return;
     }
 

@@ -61,6 +61,39 @@ export default {
     linkText: 'この道具を装備ナビでそろえる →',
     note: '記事内の商品リンクの一部はAmazonアソシエイトです。<a href="#affiliate-disclosure">くわしく</a>',
   },
+  // 「結論」の直後（「対象読者」の直前）に差し込む。href は本文の Markdown と同じ URL（build-guide.mjs が本文に含まれることを確認する）。
+  summaryBox: {
+    beforeHeadingId: 'audience',
+    title: '最初にそろえる道具',
+    lead: 'この記事で「必須」にした4点です。迷ったら、まずここから。',
+    items: [
+      {
+        key: 'hakko-fx600a',
+        name: 'HAKKO FX600A 温調はんだごて',
+        why: '温度を調整できるペン型です。「とりあえず安いやつ」で始めると、すぐ温調が欲しくなります。経験済みです。',
+        href: 'https://amzn.to/4eJVEsi',
+      },
+      {
+        key: 'hakko-fh300-81',
+        name: 'HAKKO FH300-81 こて台',
+        why: 'FX600Aに合うこて台です。熱いこての置き場所は、こてと一緒に最初からそろえると楽です。',
+        href: 'https://amzn.to/4aUJzzh',
+      },
+      {
+        key: 'engineer-ns-04',
+        name: 'ENGINEER NS-04 マイクロニッパー',
+        why: 'リード線や部品の足を切る、いちばん出番の多い工具です。安い物との差が分かりやすいので、ここはケチらないほうがいいです。',
+        href: 'https://amzn.to/4g4EKHd',
+      },
+      {
+        key: 'breadboard-jumper-set',
+        name: 'ブレッドボード＋ジャンパー線セット',
+        why: 'ハンダ付けせずに回路を仮組みして、動くかどうか試すのに使います。',
+        href: 'https://amzn.to/4gzgJrS',
+      },
+    ],
+    shelf: { href: 'https://apps.yzrswork.com/deals/?yzrs_ref=guide01-deals', text: '工房の道具箱（Amazonの商品まとめ）を見る' },
+  },
   toolLink: { href: 'https://apps.yzrswork.com/kit/?yzrs_ref=guide01-kit', text: '装備ナビでそろえる →' },
   origin: [
     '<strong>3本のnote記事を、1本のGuideへ。</strong>',
