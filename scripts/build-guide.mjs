@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, parse as parsePath } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -205,7 +205,13 @@ function renderArticle(blocks, images, imageConfig, slug) {
     if (!image || image.rights_review !== false || !file) throw new Error(`公開不可または不明な画像: ${block.imageId}`);
     const size = imageConfig.sizes[file];
     if (!size) throw new Error(`画像サイズ未定義: ${file}`);
-    return `<figure class="article-figure" data-image-role="${escapeHtml(image.role)}"><img src="/guides/${slug}/assets/${file}" width="${size[0]}" height="${size[1]}" alt="${escapeHtml(image.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><figcaption>${escapeHtml(image.caption)}</figcaption></figure>`;
+    const img = `<img src="/guides/${slug}/assets/${file}" width="${size[0]}" height="${size[1]}" alt="${escapeHtml(image.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`;
+    // 同じ base 名の .webp があるときだけ <picture> で包む。WebP 非対応のブラウザは従来どおり img（PNG/JPG）を読む。
+    const webpFile = `${parsePath(file).name}.webp`;
+    const picture = existsSync(join(PUBLIC_GUIDES_DIR, slug, 'assets', webpFile))
+      ? `<picture><source type="image/webp" srcset="/guides/${slug}/assets/${webpFile}" />${img}</picture>`
+      : img;
+    return `<figure class="article-figure" data-image-role="${escapeHtml(image.role)}">${picture}<figcaption>${escapeHtml(image.caption)}</figcaption></figure>`;
   }).join('\n');
 }
 
