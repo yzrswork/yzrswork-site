@@ -30,9 +30,9 @@ test('#fix section sits between the hero and the toolbox and links five troubles
   const links = [...section.matchAll(/<a [^>]*href="(https:\/\/apps\.yzrswork\.com\/fixit\/[^"]*)"/g)].map((match) => match[1]);
   assert.deepEqual(links, [
     'https://apps.yzrswork.com/fixit/yahoo-mail/?yzrs_ref=home-fix-yahoo-mail',
-    'https://apps.yzrswork.com/fixit/?yzrs_ref=home-fix-win-share#win-share',
-    'https://apps.yzrswork.com/fixit/?yzrs_ref=home-fix-pc-boot#pc-boot',
-    'https://apps.yzrswork.com/fixit/?yzrs_ref=home-fix-obsidian-sync#obsidian-sync',
+    'https://apps.yzrswork.com/fixit/win-share/?yzrs_ref=home-fix-win-share',
+    'https://apps.yzrswork.com/fixit/pc-boot/?yzrs_ref=home-fix-pc-boot',
+    'https://apps.yzrswork.com/fixit/obsidian-sync/?yzrs_ref=home-fix-obsidian-sync',
     'https://apps.yzrswork.com/fixit/aux-no-sound/?yzrs_ref=home-fix-aux-no-sound',
     'https://apps.yzrswork.com/fixit/?yzrs_ref=home-fix-all',
   ]);
