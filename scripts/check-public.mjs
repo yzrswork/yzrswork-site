@@ -253,6 +253,10 @@ const rootAppRoutes = [
   ['/mem/', 'home-tool-mem'],
   ['/glue/', 'home-tool-glue'],
   ['/nurerukun/', 'home-tool-nurerukun'],
+  ['/kit/', 'home-tool-kit'],
+  ['/pinout/', 'home-tool-pinout'],
+  ['/neji/', 'home-tool-neji'],
+  ['/fixit/', 'home-fix-all'],
   ['/', 'home-all-tools'],
   ['/', 'home-footer-tools'],
 ];

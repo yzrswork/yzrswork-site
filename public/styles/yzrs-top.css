@@ -81,6 +81,26 @@ body.yzrs-ui { margin: 0; background: var(--yzrs-paper); }
 .yzrs-top .home-tool strong { display: block; margin: 4px 0 2px; font-size: 16px; line-height: 1.45; }
 .yzrs-top .home-tool-text > span:last-child { display: block; color: var(--yzrs-muted); font-size: 13px; line-height: 1.6; }
 
+/* 困りごとから直す: 症状ごとの大きな行。PCは右に画面写真を置き、スマホは行だけにする */
+.yzrs-top .home-fix { padding-top: 48px; }
+.yzrs-top .home-fix-grid { display: block; }
+.yzrs-top .home-fix .home-head { margin-bottom: 12px; }
+.yzrs-top .home-fix-lead { margin: 0; color: var(--yzrs-ink-soft); font-size: 15px; }
+.yzrs-top .home-fix-list { margin: 20px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.yzrs-top .home-fix-row { margin: 0; }
+.yzrs-top .home-fix-row a {
+  min-height: 56px; display: flex; align-items: center; gap: 16px; padding: 14px 18px;
+  background: var(--yzrs-paper-raised); border: 1px solid var(--yzrs-separator); border-radius: 12px;
+  color: var(--yzrs-ink); text-decoration: none; transition: border-color 0.15s ease;
+}
+.yzrs-top .home-fix-row a:hover { border-color: var(--yzrs-action); }
+.yzrs-top .home-fix-more a { border-style: dashed; background: transparent; }
+.yzrs-top .home-fix-more strong { color: var(--yzrs-accent-text); }
+.yzrs-top .home-fix-text { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+.yzrs-top .home-fix-text strong { font-size: 16px; font-weight: 700; line-height: 1.5; }
+.yzrs-top .home-fix-text > span { color: var(--yzrs-muted); font-size: 13px; line-height: 1.6; }
+.yzrs-top .home-fix-arrow { flex: 0 0 auto; color: var(--yzrs-accent); font-size: 18px; font-weight: 500; line-height: 1; }
+
 .yzrs-top .home-guide {
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; overflow: hidden;
   background: var(--yzrs-paper-raised); border: 1px solid var(--yzrs-separator); border-radius: 12px;
@@ -145,6 +165,9 @@ body.yzrs-ui { margin: 0; background: var(--yzrs-paper); }
   .yzrs-top .home-tool-text { padding: 8px 12px; }
   .yzrs-top .home-tool strong { margin: 0 0 2px; font-size: 15px; }
   .yzrs-top .home-tool-text > span:last-child { font-size: 12.5px; line-height: 1.55; }
+  .yzrs-top .home-fix { padding-top: 36px; }
+  .yzrs-top .home-fix-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .yzrs-top .home-fix-text strong { font-size: 15px; }
   .yzrs-top .home-guide { grid-template-columns: minmax(0, 1fr); }
   .yzrs-top .home-guide > img { aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--yzrs-separator); }
   .yzrs-top .home-guide-copy { padding: 20px; }
