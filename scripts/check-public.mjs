@@ -184,6 +184,36 @@ function checkImages(page, html) {
   }
 }
 
+// Guide の <picture> に入った WebP 候補。source の実体が本物の WebP か、同じ <picture> の <img> が実在するかを見る。
+function checkWebpPictures() {
+  const guideFiles = walkFiles(join(PUBLIC, 'guides')).filter((file) => relative(PUBLIC, file).replaceAll('\\', '/').endsWith('/index.html'));
+  for (const file of guideFiles) {
+    const page = relative(PUBLIC, file).replaceAll('\\', '/');
+    const html = readFileSync(file, 'utf8');
+    const webpSourcesAll = [...html.matchAll(/<source\b([^>]*)>/gi)].filter((match) => /\stype=["']image\/webp["']/i.test(match[1]));
+    let webpSourcesInPictures = 0;
+    for (const picture of html.matchAll(/<picture\b[^>]*>([\s\S]*?)<\/picture>/gi)) {
+      const body = picture[1];
+      const webpSources = [...body.matchAll(/<source\b([^>]*)>/gi)].filter((match) => /\stype=["']image\/webp["']/i.test(match[1]));
+      webpSourcesInPictures += webpSources.length;
+      if (!webpSources.length) continue;
+      const img = body.match(/<img\b[^>]*\ssrc=["']([^"']+)["']/i)?.[1];
+      if (!img) { errors.push(`<picture>にimgがない: ${page}`); continue; }
+      if (!existsSync(join(PUBLIC, img.replace(/^\//, '')))) errors.push(`<picture>のimgがない: ${page}: ${img}`);
+    }
+    if (webpSourcesAll.length !== webpSourcesInPictures) errors.push(`image/webp の source が <picture> の外にある: ${page}`);
+    for (const match of webpSourcesAll) {
+      const srcset = match[1].match(/\ssrcset=["']([^"']+)["']/i)?.[1];
+      if (!srcset || !/^\/[^\s,]+$/.test(srcset)) { errors.push(`WebP sourceのsrcsetが不正: ${page}`); continue; }
+      const path = join(PUBLIC, srcset.replace(/^\//, ''));
+      if (!existsSync(path)) { errors.push(`WebP sourceのファイルがない: ${page}: ${srcset}`); continue; }
+      const head = readFileSync(path).subarray(0, 12);
+      if (head.toString('ascii', 0, 4) !== 'RIFF' || head.toString('ascii', 8, 12) !== 'WEBP') errors.push(`WebPではないファイル: ${page}: ${srcset}`);
+    }
+  }
+}
+checkWebpPictures();
+
 function checkLinks(page, html) {
   for (const match of html.matchAll(/<a\b[^>]*\shref=["']([^"']+)["']/gi)) {
     const href = match[1];
