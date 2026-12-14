@@ -28,6 +28,7 @@ const REPAIR_EN = 'en/builds/usb-boost-cable-repair/index.html';
 const REPAIR_EN_URL = `${BASE}/en/builds/usb-boost-cable-repair/`;
 const SALVAGE_EN = 'en/builds/volt-1/index.html';
 const SALVAGE_EN_URL = `${BASE}/en/builds/volt-1/`;
+const DOWNLOADS = 'downloads/index.html';
 const FOUNDATION = 'styles/yzrs-ui.css';
 const TIMES = 'times/index.html';
 const TIMES_URL = `${BASE}/times/`;
@@ -80,7 +81,7 @@ const WORKS = [
     requiredText: ['IM-1', 'インフィニティミラー', '120 × 165 mm', '5V / DC 5.5×2.1mm center positive', 'Digispark (ATtiny85)', '前面ガラスを約10度傾けた', 'Arduino NanoからDigispark（ATtiny85）へ変更し'],
   },
 ];
-const pages = ['index.html', 'about/index.html', 'privacy/index.html', MAKERS_BENCH_EN, REPAIR_EN, SALVAGE_EN, GUIDE, AUX_GUIDE, LP, ...WORKS.map(({ page }) => page)];
+const pages = ['index.html', 'about/index.html', 'privacy/index.html', DOWNLOADS, MAKERS_BENCH_EN, REPAIR_EN, SALVAGE_EN, GUIDE, AUX_GUIDE, LP, ...WORKS.map(({ page }) => page)];
 const uiPages = [TIMES, EVENING];
 const analyticsPages = new Set(pages);
 const errors = [];
@@ -257,7 +258,7 @@ for (const [page, html] of htmlByPage) {
   checkLinks(page, html);
 }
 
-const foundationPages = ['index.html', 'about/index.html', 'privacy/index.html', GUIDE, AUX_GUIDE, LP];
+const foundationPages = ['index.html', 'about/index.html', 'privacy/index.html', DOWNLOADS, GUIDE, AUX_GUIDE, LP];
 const foundationCss = read(FOUNDATION);
 for (const page of foundationPages) {
   const html = htmlByPage.get(page);
@@ -392,6 +393,7 @@ const canonicalExpectations = {
   'index.html': `${BASE}/`,
   'about/index.html': `${BASE}/about/`,
   'privacy/index.html': `${BASE}/privacy/`,
+  [DOWNLOADS]: `${BASE}/downloads/`,
   [MAKERS_BENCH_EN]: MAKERS_BENCH_EN_URL,
   [REPAIR_EN]: REPAIR_EN_URL,
   [SALVAGE_EN]: SALVAGE_EN_URL,
