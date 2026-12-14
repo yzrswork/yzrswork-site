@@ -32,6 +32,10 @@
 - [ねじ下穴ナビ](https://apps.yzrswork.com/neji/): M3からM8のタップ下穴、ボルトの通し穴、木ねじの下穴の径を、ねじのサイズから表示する。
 - [塗れるくん](https://apps.yzrswork.com/nurerukun/): 住所から、今日や数日先にDIY塗装ができるかを気温、湿度、露点、降水、風で判定する。
 
+## 配布しているツール
+
+- [Windowsの診断ツール](https://yzrswork.com/downloads/): OneDriveを外す前に、標準フォルダの保存先やOneDriveに残っているものを読むだけで確かめる 1drive_goodbye_checker を無料で配布。ファイルを消したり設定を変えたりはしない。
+
 ## 作ったもの（JUNK YARD 2026）
 
 - [JUNK YARD 2026 — 9作品の制作アーカイブ](https://yzrswork.com/junkyard/): 展示「JUNK YARD 2026」の9作品を、写真と仕様、制作の判断と試行、技術の記録で読める一覧。
