@@ -147,6 +147,7 @@ export function parseBlocks(rawBody, headingIds) {
     // 図や早見表は page.mjs の visuals に置き、本文からは名前で呼ぶ。
     const visual = line.match(/^\{\{ visual:\s*([^}]+)\}\}$/);
     if (visual) { blocks.push({ kind: 'visual', visualId: visual[1].trim() }); index += 1; continue; }
+    if (/^\{\{\s*(visual|image)\b/.test(line)) throw new Error(`本文${index + 1}行目: {{ visual: 名前 }} の書き方が違います: ${line}`);
     // 「:::fold 見出し」から「:::」までを折りたたむ。上は短く、詳しい話は開いた人だけに見せる。入れ子にはしない。
     const fold = line.match(/^:::fold\s+(.+)$/);
     if (line.startsWith(':::') && !fold && line !== ':::') throw new Error(`本文${index + 1}行目: ::: の書き方が違います（:::fold 見出し）: ${line}`);
@@ -213,7 +214,7 @@ export function renderArticle(blocks, images, imageConfig, slug, visuals = {}) {
       const html = Object.hasOwn(visuals, block.visualId) ? visuals[block.visualId] : null;
       if (typeof html !== 'string') throw new Error(`page.mjs の visuals にありません: ${block.visualId}`);
       // visuals はリンクの共通処理を通らないので、広告表示の付かない商品リンクをここに書かせない
-      if ([...html.matchAll(/href\s*=\s*["']?([^"'\s>]+)/gi)].some((m) => isAmazonHref(m[1]))) throw new Error(`visuals に商品リンクは置けません。本文に書いてください: ${block.visualId}`);
+      if ([...html.matchAll(/href\s*=\s*["']?([^"'\s>]+)/gi)].some((m) => !/^(#|\/(?!\/)|https:\/\/apps\.yzrswork\.com\/)/.test(m[1]))) throw new Error(`visuals に外部リンクや商品リンクは置けません。本文に書いてください: ${block.visualId}`);
       return html;
     }
     if (block.kind === 'heading') {

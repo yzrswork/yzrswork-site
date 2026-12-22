@@ -11,7 +11,8 @@ test('fold and visual render, and malformed ones stop the build', () => {
   for (const bad of [':::fold', ':::foldx 見出し', ':::', ':::fold a\n\n本文', ':::fold a\n\n:::fold b\n\n:::']) assert.throws(() => render(bad), undefined, bad);
   assert.equal(render('{{ visual: a }}', { a: '<p>図</p>' }), '<p>図</p>');
   for (const name of ['none', 'constructor', 'toString']) assert.throws(() => render(`{{ visual: ${name} }}`, {}), /visuals/, name);
-  assert.throws(() => render('{{ visual: a }}', { a: '<a href="https://amzn.to/abc">x</a>' }), /商品リンク/);
+  for (const bad of ['{{ visual: missing', '{{ visual }}', '{{ image: x }']) assert.throws(() => render(bad, {}), /行目/, bad);
+  for (const href of ['https://amzn.to/abc', '//amzn.to/abc', 'HTTPS&#58;//amzn.to/abc']) assert.throws(() => render('{{ visual: a }}', { a: `<a href="${href}">x</a>` }), /商品リンク/, href);
 });
 
 test('starter guide keeps safety notes outside folds and before the product link', () => {
