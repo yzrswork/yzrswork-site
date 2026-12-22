@@ -55,3 +55,35 @@ test('/about/ loads the same Google Fonts stylesheet as the top page', () => {
   assert.ok(about.includes(`<link href="${fontsHref}" rel="stylesheet"`), 'about has the same stylesheet link');
   assert.ok(about.includes('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />'));
 });
+
+// 導線の漏れを防ぐ。検索に出すページ(sitemap)は、トップか、トップから1回で行けるページから必ずたどれること。
+test('every sitemap page is linked from the top page', () => {
+  const paths = [...readFileSync(new URL('sitemap.xml', PUBLIC), 'utf8').matchAll(/<loc>https:\/\/yzrswork\.com([^<]*)<\/loc>/g)].map((m) => m[1]).filter((p) => p !== '/');
+  assert.ok(paths.length > 10);
+  assert.deepEqual(paths.filter((p) => !top.includes(`href="${p}"`)), []);
+});
+
+test('top page shows all 9 works with existing photos', () => {
+  const works = [...top.matchAll(/<a href="\/junkyard\/works\/([a-z0-9-]+)\/"><img src="\/images\/home\/work-\1\.webp"/g)].map((m) => m[1]);
+  assert.equal(new Set(works).size, 9);
+  for (const slug of works) assert.ok(existsSync(new URL(`images/home/work-${slug}.webp`, PUBLIC)), slug);
+});
+
+// 検索に出すページのどこからも、わざと出していないページへリンクしない。相対URLも絶対URLも同じ形にして比べる。
+test('no indexable page links to hidden pages', () => {
+  const paths = [...readFileSync(new URL('sitemap.xml', PUBLIC), 'utf8').matchAll(/<loc>https:\/\/yzrswork\.com([^<]*)<\/loc>/g)].map((m) => m[1]);
+  const found = [];
+  for (const path of paths) {
+    const html = readFileSync(new URL(`.${path}index.html`, PUBLIC), 'utf8');
+    for (const [, href] of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
+      const url = new URL(href, `https://yzrswork.com${path}`);
+      if (/^(www\.)?yzrswork\.com$/.test(url.hostname) && /^\/(secret|lp|junkyard\/lab)(\/|$)/.test(url.pathname)) found.push(`${path} -> ${href}`);
+    }
+  }
+  assert.deepEqual(found, []);
+});
+
+test('every in-page link to the top page lands on an existing id', () => {
+  assert.ok(top.includes('id="toolbox"'), '共通の見出しにある /#toolbox の行き先');
+  for (const [, id] of top.matchAll(/href="#([^"]+)"/g)) assert.ok(top.includes(`id="${id}"`) || /^tools-(electronics|pc|diy)$/.test(id), id); // 分野の絞り込みはスクリプトが受ける
+});

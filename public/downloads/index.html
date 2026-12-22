@@ -49,7 +49,7 @@
   :root { --paper:var(--yzrs-paper,#f8f9fb); --ink:var(--yzrs-ink,#1b2530); --muted:var(--yzrs-muted,#5d6b78); --rule:var(--yzrs-separator,#e3e7ec); --accent:var(--yzrs-accent,#b5451b); }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--yzrs-sans,"Noto Sans JP","Yu Gothic",sans-serif); letter-spacing:.02em; line-height:1.85; }
-  main { width:min(720px,100%); margin:auto; padding:48px 20px 64px; }
+  main { width:min(720px,100%); margin:auto; padding:32px 20px 64px; }
   h1 { margin:0 0 16px; font-size:clamp(1.6rem,6vw,2.25rem); line-height:1.35; font-weight:700; }
   h1::before { content:"DOWNLOADS"; display:block; margin-bottom:12px; color:var(--yzrs-accent-text,#9a3a16); font:500 11.5px/1.6 var(--yzrs-mono,monospace); letter-spacing:.12em; }
   h2 { margin:48px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--rule); font-size:1.15rem; font-weight:700; line-height:1.5; }
@@ -61,11 +61,19 @@
   .lead { color:var(--muted); }
   .tool-meta { margin:0 0 16px; padding:0; list-style:none; color:var(--muted); font:400 12.5px/1.8 var(--yzrs-mono,monospace); letter-spacing:.02em; }
   .tool-meta li { margin:0; }
-  .download { display:inline-flex; align-items:center; min-height:44px; margin:4px 0 12px; padding:8px 18px; border:1px solid var(--accent); border-radius:6px; color:#fff; background:var(--accent); font-weight:700; text-decoration:none; }
-  .download:hover, .download:focus-visible { background:var(--yzrs-accent-text,#9a3a16); }
+  .download { display:inline-flex; align-items:center; min-height:44px; margin:4px 0 12px; padding:8px 18px; border:1px solid var(--yzrs-action,#3f5f7a); border-radius:8px; color:#fff; background:var(--yzrs-action,#3f5f7a); font-weight:700; text-decoration:none; }
+  .download:hover, .download:focus-visible { background:var(--yzrs-action-deep,#2b4256); }
+  .levels { display:grid; gap:8px; margin:0 0 16px; padding:0; list-style:none; }
+  .levels li { display:grid; grid-template-columns:7.5em 1fr; gap:10px; margin:0; padding:10px 14px; border:1px solid var(--rule); border-radius:10px; background:#fff; line-height:1.6; }
+  .levels b { font:500 13px/1.8 var(--yzrs-mono,monospace); }
+  .more { margin:0 0 10px; border:1px solid var(--rule); border-radius:12px; background:#fff; padding:0 16px; }
+  .more summary { display:flex; align-items:center; justify-content:space-between; min-height:48px; font-weight:700; cursor:pointer; list-style:none; }
+  .more summary::-webkit-details-marker { display:none; }
+  .more summary::after { content:"+"; color:var(--muted); }
+  .more[open] summary::after { content:"−"; }
   .hash { display:block; padding:10px 12px; border:1px solid var(--rule); border-radius:6px; background:#fff; font:400 12px/1.7 var(--yzrs-mono,monospace); overflow-wrap:anywhere; }
   pre { margin:0 0 16px; padding:10px 12px; border:1px solid var(--rule); border-radius:6px; background:#fff; white-space:pre-wrap; overflow-wrap:anywhere; font:400 12.5px/1.7 var(--yzrs-mono,monospace); }
-  .note { padding:12px 14px; border-left:3px solid var(--accent); background:#fff; }
+  .note { margin:0 0 20px; padding:12px 14px; border-left:3px solid var(--accent); background:#fff; }
   .note p:last-child { margin-bottom:0; }
   main > nav a { display:inline-flex; align-items:center; min-height:44px; }
   nav,footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--rule); color:var(--muted); font-size:.88rem; }
@@ -87,10 +95,11 @@
     <li>ファイル：1drive_goodbye_checker_v0.1.2.zip（約35 KB）</li>
     <li>試した環境：Windows 11 Pro、Windows PowerShell 5.1、通常のユーザー</li>
   </ul>
-  <p>OneDriveを外す前に、今のWindowsが何をどこへ保存していて、OneDriveの側に何が残っているのかを確かめるためのツールです。結果は、READY（次へ進みやすい）、CHECK（消す前に確かめたいことがある）、ATTENTION（まだ外さない方がいい）の3段階で出ます。</p>
+  <p>OneDriveを外す前に、今のWindowsが何をどこへ保存していて、OneDriveの側に何が残っているのかを確かめるためのツールです。結果は3段階で出ます。</p>
+  <ul class="levels"><li><b>READY</b>次へ進みやすい</li><li><b>CHECK</b>消す前に確かめたいことがある</li><li><b>ATTENTION</b>まだ外さない方がいい</li></ul>
   <p><a class="download" href="/downloads/1drive_goodbye_checker_v0.1.2.zip" download>ZIPをダウンロード（v0.1.2）</a></p>
 
-  <h3>見るところ</h3>
+  <details class="more"><summary>見るところ</summary>
   <ul>
     <li>デスクトップ、ドキュメント、ピクチャの保存先が、OneDriveの中か外か</li>
     <li>OneDriveの中のファイル数と容量、クラウドだけにあるかもしれないファイル（Cloud-only疑い）</li>
@@ -98,6 +107,7 @@
     <li>OneDrive本体と、動いているかどうか</li>
     <li>OneDriveのフォルダ、環境変数、設定の残り</li>
   </ul>
+  </details>
 
   <h3>しないこと</h3>
   <ul>
@@ -121,18 +131,21 @@
     <p>コード署名をしていない小さなスクリプトなので、Windowsやセキュリティソフトが警告を出すことがあります。そのときは無理に実行せず、ZIPの中の README.txt と checker.ps1 の中身を見てから使うかを決めてください。セキュリティの機能を止めてまで動かす必要はありません。</p>
   </div>
 
-  <h3>ファイルが壊れていないかの確かめ方</h3>
+  <details class="more"><summary>ファイルが壊れていないかの確かめ方</summary>
   <p>ダウンロードしたZIPのあるフォルダで PowerShell を開き、次を実行します。表示された値が下の SHA256 と同じなら、ここに置いたものと同じファイルです。</p>
   <pre><code>Get-FileHash .\1drive_goodbye_checker_v0.1.2.zip</code></pre>
   <code class="hash">SHA256: a44b3c0c2b9eeac5e0d6d3506350e340479427476b2d99495731a8dd9c732f6e</code>
+  </details>
 
-  <h3>わかっている制限</h3>
+  <details class="more"><summary>わかっている制限</summary>
   <ul>
     <li>Windows 10 では試していません。</li>
     <li>会社や学校のアカウントで使っているOneDriveは対象外です。所属先のルールを優先してください。</li>
     <li>Windows PowerShell 5.1 では、OneDriveの中のリンク（junction など）の先まで数えることがあります。数が多めに出る方向で、何かを消したり動かしたりすることはありません。</li>
     <li>「Cloud-only疑い」はファイルの属性から数えた候補で、断定ではありません。気になるファイルは、エクスプローラーの雲のアイコンも確かめてください。</li>
   </ul>
+  </details>
+
   <p>OneDriveを外す手順そのものは、noteの記事にまとめています（公開したら、ここからリンクします）。</p>
 
   <nav><a href="../">工房トップへ戻る</a> ／ <a href="../about/">工房案内</a> ／ <a href="../privacy/">プライバシーポリシー</a></nav>
