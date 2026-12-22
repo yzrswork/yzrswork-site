@@ -1,5 +1,5 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, parse as parsePath } from 'node:path';
+import { dirname, join, parse as parsePath, resolve as resolvePath } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -121,7 +121,7 @@ function normalizeBody(body) {
   return output.join('\n');
 }
 
-function parseBlocks(rawBody, headingIds) {
+export function parseBlocks(rawBody, headingIds) {
   const lines = normalizeBody(rawBody).split(/\r?\n/);
   const blocks = [];
   let index = 0;
@@ -149,6 +149,7 @@ function parseBlocks(rawBody, headingIds) {
     if (visual) { blocks.push({ kind: 'visual', visualId: visual[1].trim() }); index += 1; continue; }
     // 「:::fold 見出し」から「:::」までを折りたたむ。上は短く、詳しい話は開いた人だけに見せる。入れ子にはしない。
     const fold = line.match(/^:::fold\s+(.+)$/);
+    if (line.startsWith(':::') && !fold && line !== ':::') throw new Error(`本文${index + 1}行目: ::: の書き方が違います（:::fold 見出し）: ${line}`);
     if (fold || line === ':::') {
       if (Boolean(fold) === foldOpen) throw new Error(`:::fold の開始と終了が対応していません: ${line}`);
       foldOpen = Boolean(fold);
@@ -202,15 +203,18 @@ function renderSummaryBox(box, body) {
   return `<aside class="pick-box" aria-labelledby="pick-title"><h2 class="pick-title" id="pick-title">${escapeHtml(box.title)}</h2><p class="pick-lead">${escapeHtml(box.lead)}</p><ul class="pick-list">${items.join('')}</ul><p class="pick-shelf"><a href="${escapeHtml(shelfHref)}"${linkAttributes(shelfHref)}>${escapeHtml(box.shelf.text)}</a></p></aside>`;
 }
 
-function renderArticle(blocks, images, imageConfig, slug, visuals = {}) {
+export function renderArticle(blocks, images, imageConfig, slug, visuals = {}) {
   const imageMap = new Map(images.map((image) => [image.id, image]));
   return blocks.map((block) => {
     if (block.kind === 'raw') return block.html;
     if (block.kind === 'foldStart') return `<details class="more"><summary>${renderInline(block.text)}</summary><div>`;
     if (block.kind === 'foldEnd') return '</div></details>';
     if (block.kind === 'visual') {
-      if (!visuals[block.visualId]) throw new Error(`page.mjs の visuals にありません: ${block.visualId}`);
-      return visuals[block.visualId];
+      const html = Object.hasOwn(visuals, block.visualId) ? visuals[block.visualId] : null;
+      if (typeof html !== 'string') throw new Error(`page.mjs の visuals にありません: ${block.visualId}`);
+      // visuals はリンクの共通処理を通らないので、広告表示の付かない商品リンクをここに書かせない
+      if ([...html.matchAll(/href\s*=\s*["']?([^"'\s>]+)/gi)].some((m) => isAmazonHref(m[1]))) throw new Error(`visuals に商品リンクは置けません。本文に書いてください: ${block.visualId}`);
+      return html;
     }
     if (block.kind === 'heading') {
       const level = Math.min(Math.max(block.level, 2), 4);
@@ -526,6 +530,7 @@ const slugs = readdirSync(GUIDES_DIR)
   .filter((name) => name.endsWith('.md'))
   .map((name) => name.slice(0, -'.md'.length))
   .sort();
-for (const slug of slugs) {
-  await buildGuide(slug);
+// テストから読み込んだときは、ファイルを書き出さない
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolvePath(process.argv[1])) {
+  for (const slug of slugs) await buildGuide(slug);
 }

@@ -69,6 +69,21 @@ test('top page shows all 9 works with existing photos', () => {
   for (const slug of works) assert.ok(existsSync(new URL(`images/home/work-${slug}.webp`, PUBLIC)), slug);
 });
 
-test('top page never links noindex pages', () => {
-  for (const hidden of ['/secret/', '/lp/', '/junkyard/lab/']) assert.ok(!top.includes(`href="${hidden}`), hidden);
+// 検索に出すページのどこからも、わざと出していないページへリンクしない。相対URLも絶対URLも同じ形にして比べる。
+test('no indexable page links to hidden pages', () => {
+  const paths = [...readFileSync(new URL('sitemap.xml', PUBLIC), 'utf8').matchAll(/<loc>https:\/\/yzrswork\.com([^<]*)<\/loc>/g)].map((m) => m[1]);
+  const found = [];
+  for (const path of paths) {
+    const html = readFileSync(new URL(`.${path}index.html`, PUBLIC), 'utf8');
+    for (const [, href] of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
+      const url = new URL(href, `https://yzrswork.com${path}`);
+      if (/^(www\.)?yzrswork\.com$/.test(url.hostname) && /^\/(secret|lp|junkyard\/lab)(\/|$)/.test(url.pathname)) found.push(`${path} -> ${href}`);
+    }
+  }
+  assert.deepEqual(found, []);
+});
+
+test('every in-page link to the top page lands on an existing id', () => {
+  assert.ok(top.includes('id="toolbox"'), '共通の見出しにある /#toolbox の行き先');
+  for (const [, id] of top.matchAll(/href="#([^"]+)"/g)) assert.ok(top.includes(`id="${id}"`) || /^tools-(electronics|pc|diy)$/.test(id), id); // 分野の絞り込みはスクリプトが受ける
 });

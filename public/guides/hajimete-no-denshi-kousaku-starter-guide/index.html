@@ -224,7 +224,7 @@ a{color:var(--clay-text);text-underline-offset:3px}
 </div></details>
 <p><span class="ad-label" data-ad-label>広告</span><a href="https://amzn.to/4eJVEsi" target="_blank" rel="sponsored nofollow noopener">【Amazon.co.jp限定】 白光(HAKKO) ダイヤル式温度制御はんだこて 基盤が見える クリアタイプ FX600A</a></p>
 <p><span class="ad-label" data-ad-label>広告</span><a href="https://amzn.to/4aUJzzh" target="_blank" rel="sponsored nofollow noopener">白光(HAKKO) ペンシル こて台 FX-600/FX-601/PRESTO/DASH用 FH300-81</a></p>
-<blockquote><strong>安全のために</strong>: 使わないときは必ずこて台へ戻す。燃えやすい物を離す。換気して、煙を吸わない。作業中は食べず、終わったら手を洗う。</blockquote>
+<blockquote><strong>安全のために</strong>: こて先や溶けたハンダに、作業中も直後も触れない。使わないときは必ずこて台へ戻す。燃えやすい物を離す。換気して、煙を吸わない。作業中は食べず、終わったら手を洗う。</blockquote>
 <details class="more"><summary>ハンダ付けの注意をくわしく</summary><div>
 <p>こて先は数百度になります。作業中と作業直後は、こて先や溶けたハンダに触れないよう気をつけてください。使わないときは必ずこて台に戻す癖をつけておくと、まわりの物を焦がす事故も減ります。作業台から紙・布・溶剤などの燃えやすい物を離し、フラックスの容器は使用後すぐに蓋をして、こてや熱源から離してください。ハンダやフラックスからはヤニの煙が出るので、煙を直接吸い込まない位置で作業し、窓・換気扇・吸煙器などで排気します。鉛入りのハンダを使うことも多いので、作業中の飲食は避けて、終わったら手を洗う習慣をつけておくと安心です。</p>
 </div></details>
@@ -250,6 +250,7 @@ a{color:var(--clay-text);text-underline-offset:3px}
 <p class="item"><strong>テスター（マルチメーター）</strong></p>
 <p>電圧を測る、導通確認をする。「つながっているかどうか」を確かめるための道具です。</p>
 <p>回路が動かないとき、経験上よくある原因は「どこかつながっていない」か「電圧がおかしい」のどちらかです。テスターがあると原因の切り分けが一気にラクになります。</p>
+<blockquote><strong>短絡に注意</strong>: 電流レンジのまま、電源の両端に当てない。電流を測るときは端子もつなぎ方も変わるので、テスターの説明書に従う。</blockquote>
 <details class="more"><summary>使っている物と、電流を測るときの注意</summary><div>
 <p>AstroAIの4000カウントモデルを使っています。オートレンジ（測る範囲を自動で切り替えてくれる機能）で電圧・電流・抵抗・温度まで測れて、いろいろ使えて便利です。プローブ（測定するときに当てる、テスター先端の棒状のリード）は別途、細い極細ニードルタイプを買うとさらに使い勝手が上がります（狭い箇所に刺しやすい）。</p>
 <p>電流測定は、電圧測定とは接続方法と使用端子が異なります。電流レンジのまま電源の両端へプローブを当てると短絡するため、必ずテスター本体の説明書に従ってください。また、測定できる電流の上限はテスター本体の設計（内部のヒューズやレンジ）で決まります。プローブ側の「20A対応」という表記は、テスター本体の測定上限を引き上げるものではありません。</p>
@@ -267,6 +268,7 @@ a{color:var(--clay-text);text-underline-offset:3px}
 <p class="item"><strong>直流安定化電源</strong></p>
 <p>電圧と電流を自分で設定できる電源装置です。USB電源や乾電池の代わりに使う、少し本格的な道具です。</p>
 <p>便利なのは確かですが、最初からいる道具ではありません。ラズパイやArduinoで遊び始めて、「もうちょっと電源を安定させたい」「電流制限が欲しい」と思ってから買えばいいです。</p>
+<blockquote><strong>つなぐ前に</strong>: 出力をOFFにして、極性、電圧、電流制限を合わせてから、出力をONにする。</blockquote>
 <details class="more"><summary>買う前に、電源の選び方と使い方</summary><div>
 <p>最初は、接続先が指定する電圧・極性・必要電流に合うUSB電源や電池電源で対応できます。単3形電池2本を直列につないだだけでは約3Vです。100円ショップの「単3形電池2本用のUSBモバイルバッテリー」のように昇圧回路入りのものを使う場合も、製品表示で5V出力であることを確認してください。</p>
 <p>SPS-3010Mは最大30V/10A対応とされるモデルで、USB Type-A・Type-Cの急速充電も付いてコンパクトです。このあたりは、よくレビューを読んでから買うのがおすすめです。</p>
@@ -293,6 +295,7 @@ a{color:var(--clay-text);text-underline-offset:3px}
 <p><span class="ad-label" data-ad-label>広告</span><a href="https://amzn.to/3SoAaty" target="_blank" rel="sponsored nofollow noopener">GOODCHI 金属皮膜抵抗器 抵抗セット 電子工作用 10Ω-1MΩ 600個セット</a></p>
 <p class="item"><strong>電解コンデンサ</strong></p>
 <p>電源の平滑化や低周波のノイズ除去に使います。</p>
+<blockquote><strong>向きと電圧に注意</strong>: 逆向きにつながない。定格電圧を超えて使わない。</blockquote>
 <details class="more"><summary>極性と定格電圧の注意</summary><div>
 <p>最初は何のために使うのかよくわからなかったのですが、回路図を読むようになると「あ、ここにいる」とわかってきます。電解コンデンサには極性と定格電圧があります。取り付け前に本体の極性表示を確認し、逆向きに接続したり、定格電圧を超えて使ったりしないでください。YFFSFDCの200個セット（0.1μF〜1000μF・15種類）が容量の幅も広く手頃です。</p>
 </div></details>
