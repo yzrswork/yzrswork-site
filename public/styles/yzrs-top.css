@@ -53,6 +53,13 @@ body.yzrs-ui { margin: 0; background: var(--yzrs-paper); }
 .yzrs-top .home-hero-copy > p:not(.home-kicker):not(.home-meta) { margin: 0 0 28px; max-width: 34em; color: var(--yzrs-ink-soft); font-size: 15px; line-height: 1.85; }
 .yzrs-top .button { border-radius: var(--yzrs-radius); font-weight: 700; font-size: 15px; }
 
+/* 知りたいことから直接入る。ボタン1つを勧めるより、作業中の人が速い */
+.yzrs-top .home-goals { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.yzrs-top .home-goals a { height: 100%; min-height: 64px; display: block; padding: 11px 14px; background: var(--yzrs-paper-raised); border: 1px solid var(--yzrs-line-strong); border-radius: 10px; text-decoration: none; transition: border-color 0.15s ease; }
+.yzrs-top .home-goals a:hover { border-color: var(--yzrs-action); background: var(--yzrs-action-tint, #e9eff4); }
+.yzrs-top .home-goals strong { display: block; font-size: 15.5px; line-height: 1.5; }
+.yzrs-top .home-goals span { display: block; color: var(--yzrs-muted); font-size: 12.5px; line-height: 1.6; }
+
 /* 各セクションは「見出しを左、もっと見るを右」で揃える */
 .yzrs-top .home-section { padding-block: 56px 8px; scroll-margin-top: 16px; }
 .yzrs-top .home-head { margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 16px; }
@@ -74,7 +81,7 @@ body.yzrs-ui { margin: 0; background: var(--yzrs-paper); }
   transition: border-color 0.15s ease;
 }
 .yzrs-top .home-tool a:hover { border-color: var(--yzrs-action); }
-.yzrs-top .home-tool img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--yzrs-separator); background: var(--yzrs-paper-deep); }
+.yzrs-top .home-tool img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; padding: 4px 0; border-bottom: 1px solid var(--yzrs-separator); background: #eef3f7; }
 .yzrs-top .home-tool-text { padding: 14px 16px 16px; display: block; }
 .yzrs-top .home-tool-group { display: block; color: var(--yzrs-muted); font: 400 11px/1.6 var(--yzrs-mono); letter-spacing: 0.1em; }
 .yzrs-top .home-tool-group b { margin-right: 8px; color: var(--yzrs-accent-text); font-weight: 500; }
@@ -89,6 +96,7 @@ body.yzrs-ui { margin: 0; background: var(--yzrs-paper); }
 .yzrs-top .home-fix-list { margin: 20px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .yzrs-top .home-fix-row { margin: 0; }
 .yzrs-top .home-fix-row a {
+  height: 100%;
   min-height: 56px; display: flex; align-items: center; gap: 16px; padding: 14px 18px;
   background: var(--yzrs-paper-raised); border: 1px solid var(--yzrs-separator); border-radius: 12px;
   color: var(--yzrs-ink); text-decoration: none; transition: border-color 0.15s ease;
@@ -113,8 +121,7 @@ body.yzrs-ui { margin: 0; background: var(--yzrs-paper); }
 .yzrs-top .home-guide p:not(.home-kicker):not(.home-meta) { margin: 0; color: var(--yzrs-ink-soft); font-size: 14px; }
 .yzrs-top .home-actions { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
 
-.yzrs-top .home-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; }
-.yzrs-top .home-times { margin: 0; padding: 0; list-style: none; min-height: 264px; border-top: 1px solid var(--yzrs-line-strong); }
+.yzrs-top .home-times { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--yzrs-line-strong); }
 .yzrs-top .home-times li { border-bottom: 1px solid var(--yzrs-separator); }
 .yzrs-top .home-times a { display: block; padding: 14px 2px; text-decoration: none; }
 .yzrs-top .home-times a:hover strong { text-decoration: underline; }
@@ -122,9 +129,14 @@ body.yzrs-ui { margin: 0; background: var(--yzrs-paper); }
 .yzrs-top .home-times span { display: block; margin-top: 4px; color: var(--yzrs-muted); font: 400 12px/1.6 var(--yzrs-mono); letter-spacing: 0.04em; }
 .yzrs-top .home-times b { margin-right: 10px; color: var(--yzrs-action); font-weight: 500; }
 /* 作品は工業製品カタログ風: 細い枠の正方形写真と、下に罫線付きの等幅キャプション */
-.yzrs-top .home-works { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.yzrs-top .home-works { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.yzrs-top .home-works-all a { aspect-ratio: 1; display: grid; place-content: center; padding: 16px; border: 1px dashed var(--yzrs-line-strong); color: var(--yzrs-accent-text); font-size: 15px; font-weight: 700; line-height: 1.7; text-align: center; }
+.yzrs-top .home-works-all a:hover { border-color: var(--yzrs-action); }
+.yzrs-top .home-en { margin-top: 24px; }
+.yzrs-top .home-en ul { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 24px; }
+.yzrs-top .home-en a { min-height: 44px; display: inline-flex; align-items: center; color: var(--yzrs-accent-text); font-size: 14px; }
+.yzrs-top .home-more-list { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
 .yzrs-top .home-works a { display: block; text-decoration: none; }
-.yzrs-top .home-works-all { margin-top: 16px; }
 .yzrs-top .home-works img { display: block; width: 100%; height: auto; border: 1px solid var(--yzrs-line-strong); background: #11161f; }
 .yzrs-top .home-work-cap { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--yzrs-line-strong); font: 500 12px/1.6 var(--yzrs-mono); letter-spacing: 0.1em; }
 .yzrs-top .home-work-cap span { color: var(--yzrs-muted); font-weight: 400; }
@@ -147,34 +159,45 @@ body.yzrs-ui { margin: 0; background: var(--yzrs-paper); }
 @media (max-width: 1000px) {
   .yzrs-top .inner { width: calc(100% - 48px); }
   .yzrs-top .home-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .yzrs-top .home-works { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .yzrs-top .home-works-all { display: none; }
   .yzrs-top .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
   .yzrs-top .inner { width: calc(100% - 32px); }
   .yzrs-top h1 { margin-top: 16px; font-size: clamp(30px, 8.2vw, 38px); }
-  .yzrs-top .home-hero-grid { padding-block: 20px 36px; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .yzrs-top .home-hero-grid { padding-block: 20px 24px; grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .yzrs-top .home-hero-art { order: 0; }
-  .yzrs-top .home-hero-art img { aspect-ratio: 2 / 1; object-fit: cover; object-position: center 60%; }
-  .yzrs-top .home-hero .button { width: 100%; }
+  .yzrs-top .home-hero-art img { aspect-ratio: 3 / 1; object-fit: cover; object-position: center 62%; }
+  .yzrs-top .home-hero h1 { margin: 6px 0 8px; font-size: 27px; }
+  .yzrs-top .home-hero-copy > p:not(.home-kicker):not(.home-meta) { margin-bottom: 14px; font-size: 14.5px; }
+  .yzrs-top .home-goals { gap: 8px; }
+  .yzrs-top .home-goals a { padding: 9px 11px; }
+  .yzrs-top .home-goals strong { font-size: 14.5px; }
+  .yzrs-top .home-hero .home-meta { margin-top: 12px; }
   .yzrs-top .home-section { padding-top: 44px; }
   .yzrs-top .home-head h2 { font-size: 21px; }
   .yzrs-top .home-about-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .yzrs-top .home-works { gap: 12px; }
-  /* スマホは画面写真を左に小さく置いた横長の行にして、9つを縦に流し読みできるようにする */
-  .yzrs-top .home-tools { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .yzrs-top .home-tool a { flex-direction: row; align-items: center; }
-  .yzrs-top .home-tool img { flex: 0 0 104px; width: 104px; aspect-ratio: 4 / 3; border-bottom: 0; border-right: 1px solid var(--yzrs-separator); }
-  .yzrs-top .home-tool-text { padding: 8px 12px; }
+  .yzrs-top .home-about .text-link { justify-self: start; }
+  .yzrs-top .home-fix .home-fix-text > span { display: none; }
+  .yzrs-top .home-works { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .yzrs-top .home-work-cap { display: block; font-size: 11.5px; letter-spacing: 0.02em; }
+  .yzrs-top .home-work-cap span { display: block; font-size: 11px; }
+  /* スマホは絵つきの2列。絵で見分けて、名前で確かめる */
+  .yzrs-top .home-tools { gap: 10px; }
+  .yzrs-top .home-tool img { aspect-ratio: 2 / 1; }
+  .yzrs-top .home-tool-group { display: none; }
+  .yzrs-top .home-tool-text { padding: 9px 11px 11px; }
   .yzrs-top .home-tool strong { margin: 0 0 2px; font-size: 15px; }
-  .yzrs-top .home-tool-text > span:last-child { font-size: 12.5px; line-height: 1.55; }
+  .yzrs-top .home-tool-text > span:last-child { font-size: 12.5px; line-height: 1.5; }
   .yzrs-top .home-fix { padding-top: 36px; }
-  .yzrs-top .home-fix-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .yzrs-top .home-fix-list, .yzrs-top .home-more-list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .yzrs-top .home-fix-row a { padding: 10px 14px; }
   .yzrs-top .home-fix-text strong { font-size: 15px; }
   .yzrs-top .home-guide { grid-template-columns: minmax(0, 1fr); }
   .yzrs-top .home-guide > img { aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--yzrs-separator); }
   .yzrs-top .home-guide-copy { padding: 20px; }
   .yzrs-top .home-guide .button { width: 100%; }
-  .yzrs-top .home-split { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .yzrs-top .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
   .yzrs-top .footer-grid > div:first-child { grid-column: 1 / -1; }
   .yzrs-top .footer-bottom { align-items: flex-start; }

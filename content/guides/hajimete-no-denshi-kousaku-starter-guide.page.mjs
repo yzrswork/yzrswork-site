@@ -1,8 +1,9 @@
 // Guide 01 page settings. Read by scripts/build-guide.mjs.
 export default {
   headingIds: {
-    'この記事で分かること': 'overview',
     '結論': 'answer',
+    'この記事について': 'about-this-guide',
+    'この記事で分かること': 'overview',
     '対象読者': 'audience',
     '作業手順：3ステップで揃える': 'three-steps',
     'STEP1. 部品はどこで買う？': 'step-1',
@@ -54,16 +55,15 @@ export default {
       'step-3': 'セット品で済むものと、ケチらないもの',
     },
   },
-  need: {
-    anchor: '#### まず絶対いる3つ',
-    title: '最初にそろえるもの',
-    href: 'https://apps.yzrswork.com/kit/?yzrs_ref=guide01-kit-need&solder=yes',
-    linkText: 'この道具を装備ナビでそろえる →',
-    note: '記事内の商品リンクの一部はAmazonアソシエイトです。<a href="#affiliate-disclosure">くわしく</a>',
+  // 本文の {{ visual: 名前 }} に入る早見表
+  visuals: {
+    shops: '<div class="cards"><div><small>急いでいる</small><b>Amazon</b><small>届くのも、返品も早い</small></div><div><small>安く、たくさん</small><b>AliExpress</b><small>2週間〜1ヶ月みておく</small></div><div><small>定番、品質重視</small><b>秋月電子、千石電商</b><small>国内の部品店</small></div><div><small>変わった部品</small><b>aitendo</b><small>通販で宝探し</small></div></div>',
+    order: '<div class="cards three"><div class="first"><small>1. 最初に</small><b>これで始められる</b><ul class="cards-list"><li>ハンダごて＋こて台</li><li>ニッパー</li><li>ブレッドボード＋ジャンパー線</li></ul></div><div><small>2. 早めに</small><b>作業が楽になる</b><ul class="cards-list"><li>テスター＋プローブ</li><li>サポートスタンド</li><li>ワイヤーストリッパー</li></ul></div><div><small>3. 慣れてきたら</small><b>なくても困らない</b><ul class="cards-list"><li>直流安定化電源</li></ul></div></div><p class="cards-link"><a href="https://apps.yzrswork.com/kit/?yzrs_ref=guide01-kit-need&amp;solder=yes" target="_blank" rel="noopener">持っている物にチェックして、足りない物だけ出す →</a></p>',
+    stock: '<div class="cards three"><div><small>Amazonのセット品</small><b>まず試す物</b><ul class="cards-list"><li>抵抗、コンデンサ</li><li>LED</li><li>熱収縮チューブ</li></ul></div><div><small>国内メーカー品</small><b>仕上がりに響く物</b><ul class="cards-list"><li>ハンダ</li><li>吸い取り線</li><li>フラックス</li></ul></div><div><small>まとめ買い</small><b>長く残る物</b><ul class="cards-list"><li>ユニバーサル基板</li><li>Arduino互換品</li></ul></div></div>',
   },
-  // 「結論」の直後（「対象読者」の直前）に差し込む。href は本文の Markdown と同じ URL（build-guide.mjs が本文に含まれることを確認する）。
+  // 「結論」の直後（「作業手順」の直前）に差し込む。href は本文の Markdown と同じ URL（build-guide.mjs が本文に含まれることを確認する）。
   summaryBox: {
-    beforeHeadingId: 'audience',
+    beforeHeadingId: 'three-steps',
     title: '最初にそろえる道具',
     lead: 'この記事で「必須」にした道具です。迷ったら、まずここから。',
     items: [
@@ -89,9 +89,5 @@ export default {
     shelf: { href: 'https://apps.yzrswork.com/deals/?yzrs_ref=guide01-deals', text: '工房の道具箱（Amazonの商品まとめ）を見る' },
   },
   toolLink: { href: 'https://apps.yzrswork.com/kit/?yzrs_ref=guide01-kit', text: '装備ナビでそろえる →' },
-  origin: [
-    '<strong>3本のnote記事を、1本のGuideへ。</strong>',
-    '部品調達・工具・消耗品ストックの記事を、初めて買う人の行動順に再編集しています。',
-  ],
   affiliateDisclosure: true,
 };

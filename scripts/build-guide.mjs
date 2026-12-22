@@ -126,7 +126,8 @@ function parseBlocks(rawBody, headingIds) {
   const blocks = [];
   let index = 0;
   let headingIndex = 0;
-  const special = (line) => /^#{1,4}\s/.test(line) || /^\{\{ image:\s*[^}]+\}\}$/.test(line.trim()) || /^-\s+/.test(line) || /^>\s?/.test(line) || /^---\s*$/.test(line);
+  let foldOpen = false;
+  const special = (line) => /^#{1,4}\s/.test(line) || /^:::/.test(line) || /^\{\{ visual:\s*[^}]+\}\}$/.test(line) || /^\{\{ image:\s*[^}]+\}\}$/.test(line.trim()) || /^-\s+/.test(line) || /^>\s?/.test(line) || /^---\s*$/.test(line);
   while (index < lines.length) {
     const line = lines[index].trim();
     if (!line) { index += 1; continue; }
@@ -143,6 +144,18 @@ function parseBlocks(rawBody, headingIds) {
     }
     const image = line.match(/^\{\{ image:\s*([^}]+)\}\}$/);
     if (image) { blocks.push({ kind: 'image', imageId: image[1].trim() }); index += 1; continue; }
+    // 図や早見表は page.mjs の visuals に置き、本文からは名前で呼ぶ。
+    const visual = line.match(/^\{\{ visual:\s*([^}]+)\}\}$/);
+    if (visual) { blocks.push({ kind: 'visual', visualId: visual[1].trim() }); index += 1; continue; }
+    // 「:::fold 見出し」から「:::」までを折りたたむ。上は短く、詳しい話は開いた人だけに見せる。入れ子にはしない。
+    const fold = line.match(/^:::fold\s+(.+)$/);
+    if (fold || line === ':::') {
+      if (Boolean(fold) === foldOpen) throw new Error(`:::fold の開始と終了が対応していません: ${line}`);
+      foldOpen = Boolean(fold);
+      blocks.push(fold ? { kind: 'foldStart', text: fold[1].trim() } : { kind: 'foldEnd' });
+      index += 1;
+      continue;
+    }
     if (/^---\s*$/.test(line)) { blocks.push({ kind: 'rule' }); index += 1; continue; }
     if (/^-\s+/.test(line)) {
       const items = [];
@@ -170,6 +183,7 @@ function parseBlocks(rawBody, headingIds) {
     }
     blocks.push({ kind: 'paragraph', text: paragraph.join(' ') });
   }
+  if (foldOpen) throw new Error(':::fold が閉じられていません');
   return blocks;
 }
 
@@ -188,14 +202,22 @@ function renderSummaryBox(box, body) {
   return `<aside class="pick-box" aria-labelledby="pick-title"><h2 class="pick-title" id="pick-title">${escapeHtml(box.title)}</h2><p class="pick-lead">${escapeHtml(box.lead)}</p><ul class="pick-list">${items.join('')}</ul><p class="pick-shelf"><a href="${escapeHtml(shelfHref)}"${linkAttributes(shelfHref)}>${escapeHtml(box.shelf.text)}</a></p></aside>`;
 }
 
-function renderArticle(blocks, images, imageConfig, slug) {
+function renderArticle(blocks, images, imageConfig, slug, visuals = {}) {
   const imageMap = new Map(images.map((image) => [image.id, image]));
   return blocks.map((block) => {
     if (block.kind === 'raw') return block.html;
+    if (block.kind === 'foldStart') return `<details class="more"><summary>${renderInline(block.text)}</summary><div>`;
+    if (block.kind === 'foldEnd') return '</div></details>';
+    if (block.kind === 'visual') {
+      if (!visuals[block.visualId]) throw new Error(`page.mjs の visuals にありません: ${block.visualId}`);
+      return visuals[block.visualId];
+    }
     if (block.kind === 'heading') {
       const level = Math.min(Math.max(block.level, 2), 4);
       return `<h${level} id="${escapeHtml(block.id)}">${renderInline(block.text)}</h${level}>`;
     }
+    // 太字だけの段落は、品名の見出しとして見せる
+    if (block.kind === 'paragraph' && /^\*\*[^*]+\*\*$/.test(block.text)) return `<p class="item">${renderInline(block.text)}</p>`;
     if (block.kind === 'paragraph') return `<p>${renderInline(block.text)}</p>`;
     if (block.kind === 'list') return `<ul>${block.items.map((item) => `<li>${renderInline(item)}</li>`).join('')}</ul>`;
     if (block.kind === 'quote') return `<blockquote>${renderInline(block.text)}</blockquote>`;
@@ -312,6 +334,7 @@ a{color:var(--clay-text);text-underline-offset:3px}
 .origin p{margin:0;font-size:15px}
 .origin p+p{margin-top:8px}
 .article-body h2{margin:64px 0 16px;padding:0 0 12px;border-bottom:1px solid var(--line-strong);color:var(--ink);font-size:clamp(23px,4vw,30px);line-height:1.5;font-weight:700;scroll-margin-top:16px}
+.article-body>h2:first-child{margin-top:0}
 .article-body h3{margin:48px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--ink);font-size:clamp(21px,3.4vw,25px);line-height:1.5;font-weight:700;scroll-margin-top:16px}
 .article-body h4{margin:32px 0 8px;font-size:18px;font-weight:700;color:var(--ink)}
 .article-body p{margin:0 0 24px;line-height:1.9}
@@ -320,6 +343,25 @@ a{color:var(--clay-text);text-underline-offset:3px}
 .article-body blockquote{margin:32px 0;padding:16px 20px;border-radius:8px;border-left:2px solid var(--clay);background:var(--paper-deep);font-weight:700}
 .article-body hr{margin:48px 0;border:0;border-top:1px solid var(--line)}
 .article-body code{padding:1px 6px;border-radius:4px;background:var(--paper-deep);font:13px var(--mono)}
+.article-body .item{margin:36px 0 8px;font-size:18px;line-height:1.5}
+.more{margin:0 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 16px;font-size:15px;font-weight:700;line-height:1.5;cursor:pointer;list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:"+";color:var(--muted);font:400 18px/1 var(--mono)}
+.more[open]>summary::after{content:"−"}
+.more>summary:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.more>div{padding:4px 16px 4px;font-size:15px}
+.more>div p,.more>div ul{margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 24px}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards>div{padding:14px 16px;border:1px solid var(--line-strong);border-radius:12px;background:var(--card)}
+.cards>div.first{border-color:var(--sub);background:var(--tint)}
+.cards small{display:block;color:var(--muted);font-size:13px;line-height:1.6}
+.cards b{display:block;font-size:17px;line-height:1.5}
+.cards .cards-list{margin:6px 0 0;padding:0;list-style:none;font-size:14.5px;line-height:1.6}
+.cards .cards-list li+li{margin-top:4px}
+.cards-link{margin:-8px 0 28px;font-size:14px;font-weight:700}
+@media(max-width:620px){.cards.three{grid-template-columns:minmax(0,1fr)}.cards>div{padding:12px 14px}}
 .article-figure{margin:32px 0 48px;padding:0}
 .article-figure img{display:block;width:100%;height:auto;border:1px solid var(--line-strong);border-radius:0;background:#fff}
 .article-figure figcaption{padding:8px 0;border-bottom:1px solid var(--line);color:var(--muted);font:12px/1.7 var(--mono);letter-spacing:.04em}
@@ -355,6 +397,26 @@ a{color:var(--clay-text);text-underline-offset:3px}
 .footer-links{justify-content:flex-start}
 }
 @media(max-width:540px){.page{margin:0}
+.article-hero{padding-top:20px}
+.kicker{margin:12px 0 6px}
+.dek{margin-top:12px;font-size:15px;line-height:1.75}
+.facts{margin-top:14px;gap:6px}
+.facts span{padding:2px 10px;font-size:12px}
+.byline{margin-top:10px}
+.steps{gap:8px;padding-bottom:20px}
+.steps a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;padding:10px 14px}
+.steps b{grid-row:span 2;align-self:center;margin:0}
+.steps strong{font-size:15.5px}
+.steps span{margin:0;font-size:13px;line-height:1.55}
+.content{padding:18px 16px}
+.article-body h2{margin-top:48px}
+.article-body h3{margin-top:40px}
+.article-body p{margin-bottom:16px;line-height:1.8}
+.article-body ul{margin-bottom:16px}
+.article-body .pick-box{padding:14px}
+.article-body .pick-box .pick-item{padding:12px 14px}
+.article-body .pick-box .pick-why{margin-bottom:8px}
+.article-figure{margin:20px 0 28px}
 }
 .mtoc{display:none}
 @media(max-width:900px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
@@ -428,7 +490,7 @@ async function buildGuide(slug) {
     blocks.splice(index, 0, { kind: 'raw', html: renderSummaryBox(page.summaryBox, body) });
   }
   const toc = blocks.filter((block) => block.kind === 'heading' && (block.level === 2 || (page.tocIncludesSteps === true && block.text.startsWith('STEP'))));
-  const article = renderArticle(blocks, images, imageConfig, slug);
+  const article = renderArticle(blocks, images, imageConfig, slug, page.visuals);
 
   const stepItems = blocks.filter((block) => block.kind === 'heading' && /^STEP\d/.test(block.text));
   const stepsHtml = page.steps && stepItems.length
