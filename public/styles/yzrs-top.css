@@ -66,10 +66,14 @@ body.yzrs-ui { margin: 0; background: var(--yzrs-paper); }
 .yzrs-top .home-head h2 { margin: 4px 0 0; font-size: 24px; letter-spacing: 0.03em; }
 .yzrs-top .home-more { display: inline-flex; align-items: center; min-height: 44px; color: var(--yzrs-accent); font-size: 14px; font-weight: 500; text-decoration: none; border-bottom: 1px solid currentColor; min-height: 0; padding-bottom: 2px; margin-bottom: 6px; }
 
-.yzrs-top .home-filter { margin: 0 0 16px; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+.yzrs-top .home-filter { margin: 0 0 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 440px) {
+  .yzrs-top .home-filter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .yzrs-top .home-filter button { padding-inline: 4px; }
+}
 .yzrs-top .home-filter[hidden] { display: none; }
 .yzrs-top .home-filter button {
-  min-height: 40px; padding: 6px 16px; border: 1px solid var(--yzrs-line-strong); border-radius: 999px;
+  min-height: 44px; padding: 6px 16px; border: 1px solid var(--yzrs-line-strong); border-radius: 999px;
   background: var(--yzrs-paper-raised); color: var(--yzrs-ink-soft); font: 500 14px/1 var(--yzrs-sans); white-space: nowrap; cursor: pointer;
 }
 .yzrs-top .home-filter button[aria-pressed="true"] { background: var(--yzrs-action); border-color: var(--yzrs-action); color: #fff; }

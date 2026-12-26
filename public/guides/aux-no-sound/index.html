@@ -158,7 +158,9 @@ a{color:var(--clay-text);text-underline-offset:3px}
 .article-figure{margin:20px 0 28px}
 }
 .mtoc{display:none}
-@media(max-width:900px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+@media(max-width:900px){
+html{--toc-space:calc(72px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--toc-space)}
+body{padding-bottom:var(--toc-space)}
 .mtoc{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;align-items:flex-end;padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:var(--raised);border-top:1px solid var(--line-strong)}
 .mtoc details{flex:1;min-width:0}
 .mtoc summary{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;background:var(--sub);color:#fff;font-weight:700;list-style:none}
@@ -178,7 +180,7 @@ a{color:var(--clay-text);text-underline-offset:3px}
 <body class="yzrs-ui">
 <a class="skip-link" href="#article-content">本文へ移動</a>
 <div class="page">
-<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="/#guides" aria-current="page">Guide</a><a href="https://apps.yzrswork.com/?yzrs_ref=auxguide-toolbox">道具箱</a><a href="/times/">Times</a><a href="/about/">工房案内</a></nav></div></header>
+<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="/#guides" aria-current="page">ガイド</a><a href="/#tools">道具箱</a><a href="/times/">Times</a><a href="/about/">工房案内</a></nav></div></header>
 <main>
 <section class="article-hero"><nav class="breadcrumbs" aria-label="パンくず"><a href="/">や印工務店</a> ／ <a href="/#guides">Guide</a> ／ AUXだけ無音の切り分け</nav><p class="kicker">GUIDE ／ ELECTRONICS — TROUBLESHOOTING</p><h1>Bluetoothは鳴るのにAUXだけ無音<br />3.5mmジャックの挿入検出DETをテスターで切り分ける</h1><p class="dek">Bluetoothは鳴るのに、AUX入力だけ音が出ない。<br />純正ジャックと外部ジャックの違いを、導通チェックで確かめる手順にまとめました。</p><div class="facts"><span class="level">● 切り分け</span><span>約6分</span><span>実測あり</span><span>失敗例あり</span></div><p class="byline">著者：<a href="/about/">や印工務店</a> ／ 公開：<time datetime="2026-11-10">2026-11-10</time> ／ 更新：<time datetime="2026-12-12">2026-12-12</time></p></section>
 
@@ -215,10 +217,32 @@ a{color:var(--clay-text);text-underline-offset:3px}
 <h2 id="related-guides">関連ガイド</h2>
 <ul><li><a href="/guides/hajimete-no-denshi-kousaku-starter-guide/">はじめての電子工作 スターターガイド — 部品はどこで買う？工具は何から？</a>：テスターの選び方や、工具・部品を最初に揃える順番をまとめた基礎ガイドです。</li></ul></article></div></div>
 </main>
-<footer class="site-footer"><div><strong>や印工務店</strong><p>作る。直す。測って確かめる。</p><small>© や印工務店 ／ 記事内容と購入条件は公開時点の情報です。</small></div><nav class="footer-links" aria-label="フッター"><a href="/">工房トップ</a><a href="/about/">工房案内</a><a href="/privacy/">プライバシー</a><a href="https://forms.gle/y3zyPFtuNh8qpj18A">問い合わせ</a><a href="/about/#advertising">広告・Amazon関連表記</a></nav></footer>
+<footer class="site-footer"><div><strong>や印工務店</strong><p>作る。直す。測って確かめる。</p><small>© や印工務店 ／ 記事内容と購入条件は公開時点の情報です。</small></div><nav class="footer-links" aria-label="フッター"><a href="/">工房トップ</a><a href="https://apps.yzrswork.com/?yzrs_ref=auxguide-toolbox">Webツール一覧</a><a href="/about/">工房案内</a><a href="/privacy/">プライバシー</a><a href="https://forms.gle/y3zyPFtuNh8qpj18A">問い合わせ</a><a href="/about/#advertising">広告・Amazon関連表記</a></nav></footer>
 </div>
 <nav class="mtoc" aria-label="ページ内の移動"><details><summary>目次</summary><div class="mtoc-list"><a href="#symptoms">症状</a><a href="#causes">原因候補</a><a href="#what-to-measure">何を測るか</a><a href="#tools">使う道具</a><a href="#measurements">関連する実測</a><a href="#next">次に読む</a><a href="#related-guides">関連ガイド</a></div></details><a class="mtoc-top" href="#">↑ 上へ</a></nav>
-<script>document.querySelectorAll('.mtoc-list a').forEach((a)=>a.addEventListener('click',()=>a.closest('details').removeAttribute('open')));</script>
+<script>
+(() => {
+  const nav = document.querySelector('.mtoc');
+  const details = nav.querySelector('details');
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) details.open = false;
+  });
+  nav.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && details.open) {
+      details.open = false;
+      nav.querySelector('summary').focus();
+    }
+  });
+  document.addEventListener('focusin', event => {
+    if (nav.contains(event.target) || !nav.offsetHeight) return;
+    details.open = false;
+    if (event.target.matches(':focus-visible') &&
+        event.target.getBoundingClientRect().bottom > nav.getBoundingClientRect().top) {
+      event.target.scrollIntoView({block: 'center', behavior: 'instant'});
+    }
+  });
+})();
+</script>
 <script>(()=>{const links=[...document.querySelectorAll('.toc nav a')];const map=new Map(links.map((a)=>[a.getAttribute('href').slice(1),a]));if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver((entries)=>{for(const e of entries){if(e.isIntersecting&&map.has(e.target.id)){links.forEach((a)=>a.removeAttribute('aria-current'));map.get(e.target.id).setAttribute('aria-current','true');}}},{rootMargin:'0px 0px -70% 0px'});map.forEach((_,id)=>{const el=document.getElementById(id);if(el)io.observe(el);});})();</script>
 </body>
 </html>
