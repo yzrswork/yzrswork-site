@@ -97,7 +97,7 @@
 
 <div class="site">
   <header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="/"><b>や印工務店</b><span>yzrswork</span></a>
-<nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="/guides/hajimete-no-denshi-kousaku-starter-guide/">Guide</a><a href="#tools">道具箱</a><a href="/times/">Times</a><a href="/about/">工房案内</a></nav></div></header>
+<nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="#guides">ガイド</a><a href="#tools">道具箱</a><a href="/times/">Times</a><a href="/about/">工房案内</a></nav></div></header>
 
   <main id="main">
     <section class="home-hero" aria-labelledby="hero-title">
@@ -170,6 +170,7 @@
           <button type="button" aria-pressed="false" data-filter="pc">自作PC</button>
           <button type="button" aria-pressed="false" data-filter="diy">DIY・模型</button>
         </div>
+        <span class="visually-hidden" role="status" id="tool-count"></span>
         <ul class="home-tools">
           <li class="home-tool" data-group="electronics"><a href="https://apps.yzrswork.com/kit/?yzrs_ref=home-tool-kit">
             <img src="/images/home/tool-kit.webp" width="480" height="360" alt="" loading="lazy" decoding="async" />
@@ -315,19 +316,39 @@
     bar.hidden = false;
     function apply(group) {
       list.setAttribute('data-filter', group);
-      bar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === group)); });
-      list.querySelectorAll('.home-tool').forEach(function (li) { li.hidden = group !== 'all' && li.getAttribute('data-group') !== group; });
+      var count = 0;
+      list.querySelectorAll('.home-tool').forEach(function (li) {
+        li.hidden = group !== 'all' && li.dataset.group !== group;
+        if (!li.hidden) count++;
+      });
+      bar.querySelectorAll('button').forEach(function (b) {
+        var selected = b.dataset.filter === group;
+        b.setAttribute('aria-pressed', String(selected));
+        if (selected) document.getElementById('tool-count').textContent = b.textContent + 'の道具、' + count + '件';
+      });
     }
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button');
-      if (b) apply(b.getAttribute('data-filter'));
+      if (!b || b.getAttribute('aria-pressed') === 'true') return;
+      var group = b.dataset.filter;
+      apply(group);
+      history.pushState(null, '', group === 'all' ? '#tools' : '#tools-' + group);
     });
     function fromHash() {
       var m = location.hash.match(/^#tools-(electronics|pc|diy)$/);
-      if (!m) return;
-      apply(m[1]);
-      document.getElementById('tools').scrollIntoView();
+      apply(m ? m[1] : 'all');
+      if (m) {
+        document.getElementById('tools').scrollIntoView();
+        bar.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+      }
     }
+    // 同じ分野への再移動では hashchange が発生しない。
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('.footer-links a[href^="#tools-"]');
+      if (!link || link.hash !== location.hash || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      fromHash();
+    });
     addEventListener('hashchange', fromHash);
     fromHash();
   })();

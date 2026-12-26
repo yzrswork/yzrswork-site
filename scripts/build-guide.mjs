@@ -424,7 +424,9 @@ a{color:var(--clay-text);text-underline-offset:3px}
 .article-figure{margin:20px 0 28px}
 }
 .mtoc{display:none}
-@media(max-width:900px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+@media(max-width:900px){
+html{--toc-space:calc(72px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--toc-space)}
+body{padding-bottom:var(--toc-space)}
 .mtoc{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;align-items:flex-end;padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:var(--raised);border-top:1px solid var(--line-strong)}
 .mtoc details{flex:1;min-width:0}
 .mtoc summary{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;background:var(--sub);color:#fff;font-weight:700;list-style:none}
@@ -444,16 +446,38 @@ a{color:var(--clay-text);text-underline-offset:3px}
 <body class="yzrs-ui">
 <a class="skip-link" href="#article-content">本文へ移動</a>
 <div class="page">
-<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="/#guides" aria-current="page">Guide</a><a href="https://apps.yzrswork.com/?yzrs_ref=${escapeHtml(page.toolboxRef)}">道具箱</a><a href="/times/">Times</a><a href="/about/">工房案内</a></nav></div></header>
+<header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="/"><b>や印工務店</b><span>yzrswork</span></a><nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="/#guides" aria-current="page">ガイド</a><a href="/#tools">道具箱</a><a href="/times/">Times</a><a href="/about/">工房案内</a></nav></div></header>
 <main>
 <section class="article-hero"><nav class="breadcrumbs" aria-label="パンくず">${page.breadcrumbs}</nav><p class="kicker">${escapeHtml(page.kicker)}</p><h1>${page.heroTitle}</h1><p class="dek">${page.dek}</p><div class="facts">${factsHtml}</div>${renderByline(frontmatter)}</section>
 ${stepsHtml}
 <div class="layout"><aside class="toc" aria-label="この記事の目次"><p>CONTENTS</p><nav>${toc.map((item) => `<a href="#${escapeHtml(item.id)}">${escapeHtml(item.text)}</a>`).join('')}</nav><a class="tool-link" href="${page.toolLink.href}">${escapeHtml(page.toolLink.text)}</a></aside><div class="content">${originHtml}${needHtml}<article class="article-body" id="article-content">${article}</article>${affiliateHtml}</div></div>
 </main>
-<footer class="site-footer"><div><strong>や印工務店</strong><p>作る。直す。測って確かめる。</p><small>© や印工務店 ／ 記事内容と購入条件は公開時点の情報です。</small></div><nav class="footer-links" aria-label="フッター"><a href="/">工房トップ</a><a href="/about/">工房案内</a><a href="/privacy/">プライバシー</a><a href="https://forms.gle/y3zyPFtuNh8qpj18A">問い合わせ</a><a href="/about/#advertising">広告・Amazon関連表記</a></nav></footer>
+<footer class="site-footer"><div><strong>や印工務店</strong><p>作る。直す。測って確かめる。</p><small>© や印工務店 ／ 記事内容と購入条件は公開時点の情報です。</small></div><nav class="footer-links" aria-label="フッター"><a href="/">工房トップ</a><a href="https://apps.yzrswork.com/?yzrs_ref=${escapeHtml(page.toolboxRef)}">Webツール一覧</a><a href="/about/">工房案内</a><a href="/privacy/">プライバシー</a><a href="https://forms.gle/y3zyPFtuNh8qpj18A">問い合わせ</a><a href="/about/#advertising">広告・Amazon関連表記</a></nav></footer>
 </div>
 <nav class="mtoc" aria-label="ページ内の移動"><details><summary>目次</summary><div class="mtoc-list">${toc.map((item) => `<a href="#${escapeHtml(item.id)}">${escapeHtml(item.text)}</a>`).join('')}</div></details><a class="mtoc-top" href="#">↑ 上へ</a></nav>
-<script>document.querySelectorAll('.mtoc-list a').forEach((a)=>a.addEventListener('click',()=>a.closest('details').removeAttribute('open')));</script>
+<script>
+(() => {
+  const nav = document.querySelector('.mtoc');
+  const details = nav.querySelector('details');
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) details.open = false;
+  });
+  nav.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && details.open) {
+      details.open = false;
+      nav.querySelector('summary').focus();
+    }
+  });
+  document.addEventListener('focusin', event => {
+    if (nav.contains(event.target) || !nav.offsetHeight) return;
+    details.open = false;
+    if (event.target.matches(':focus-visible') &&
+        event.target.getBoundingClientRect().bottom > nav.getBoundingClientRect().top) {
+      event.target.scrollIntoView({block: 'center', behavior: 'instant'});
+    }
+  });
+})();
+</script>
 <script>(()=>{const links=[...document.querySelectorAll('.toc nav a')];const map=new Map(links.map((a)=>[a.getAttribute('href').slice(1),a]));if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver((entries)=>{for(const e of entries){if(e.isIntersecting&&map.has(e.target.id)){links.forEach((a)=>a.removeAttribute('aria-current'));map.get(e.target.id).setAttribute('aria-current','true');}}},{rootMargin:'0px 0px -70% 0px'});map.forEach((_,id)=>{const el=document.getElementById(id);if(el)io.observe(el);});})();</script>
 </body>
 </html>

@@ -661,6 +661,8 @@
   .feedback-buttons button:hover { border-color: var(--action); color: var(--action); }
   .feedback-done { color: var(--action); }
 
+  .save-error:not(:empty) { display: block; flex-basis: 100%; font-size: 14px; color: var(--accent-text); }
+  .notice .retry { margin-left: 12px; }
   .clippings, .back-issues { margin-top: 48px; }
   .clipping-item a:hover, .back-issue-item a:hover, .clipping-item .clip-remove:hover { color: var(--accent-text); }
   .clipping-item .clip-remove { min-height: 44px; padding: 0 8px; }
@@ -675,15 +677,15 @@
 </head>
 <body>
 <header class="yzrs-sitebar"><div class="yzrs-sitebar-inner"><a class="yzrs-sitebar-brand" href="/"><b>や印工務店</b><span>yzrswork</span></a>
-<nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="/guides/hajimete-no-denshi-kousaku-starter-guide/">Guide</a><a href="/#toolbox">道具箱</a><a href="/times/" aria-current="page">Times</a><a href="/about/">工房案内</a></nav></div></header>
+<nav class="yzrs-sitebar-nav" aria-label="主要な案内"><a href="/#guides">ガイド</a><a href="/#tools">道具箱</a><a href="/times/" aria-current="page">Times</a><a href="/about/">工房案内</a></nav></div></header>
   <main class="page" id="page">
 
     <div class="notice" id="version-notice" hidden>この号は古い形式のため一部を表示できません。</div>
-    <div class="notice subtle" id="past-issue-notice" hidden>これは過去の紙面です。</div>
+    <div class="notice subtle" id="past-issue-notice" hidden>これは過去の紙面です。<a href="/times/">最新号へ</a></div>
 
     <header class="masthead">
       <h1 class="title-en">YZRS Times</h1>
-      <div class="masthead-meta">
+      <div class="masthead-meta" hidden>
         <span id="edition-title"></span><span class="sep">・</span><span id="issue-no"></span><span class="sep">・</span><span id="date-display"></span>
       </div>
       <hr class="rule-thick">
@@ -730,15 +732,16 @@
       <p class="editor-signature" id="editor-signature" hidden></p>
     </section>
 
-    <section class="closing">
+    <section class="closing" hidden>
       <p class="closing-text">本日はここまで。</p>
-      <div id="feedback-block"></div>
+      <div id="feedback-block" aria-live="polite"></div>
     </section>
 
     <section class="clippings" id="clippings-section">
       <div class="section-head">切り抜き <span class="en">Clippings</span></div>
       <hr class="rule">
-      <div id="clippings-list"></div>
+      <div id="clippings-list" tabindex="-1"></div>
+      <div class="save-error" id="clip-error" role="status"></div>
     </section>
 
     <footer class="back-issues" id="back-issues">
@@ -881,39 +884,70 @@
     try {
       var raw = localStorage.getItem(CLIP_KEY);
       var arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr : [];
+      return Array.isArray(arr) ? arr.filter(function (c) { return c && typeof c === 'object'; }) : [];
     } catch (e) { return []; }
   }
-  function setClippings(arr) {
-    try { localStorage.setItem(CLIP_KEY, JSON.stringify(arr)); } catch (e) {}
+  // 同じIDが別のURLに使われた号がある。既存の切り抜きもURLで照合する。
+  function sameArticle(a, b) {
+    return a.url && b.url ? a.url === b.url : a.id === b.id;
   }
-  function isClipped(id) {
-    return getClippings().some(function (c) { return c.id === id; });
+  var saveControls = [];
+  function syncSaveButton(control, arr) {
+    var saved = arr.some(function (c) { return sameArticle(c, control.article); });
+    control.button.textContent = saved ? '保存済み' : '保存';
+    control.button.classList.toggle('saved', saved);
+    control.button.setAttribute('aria-disabled', String(saved));
+    control.button.setAttribute('aria-label', control.button.textContent + '　' + control.article.title);
+    control.error.hidden = true;
+    control.error.textContent = '';
   }
-  function addClipping(article) {
-    var arr = getClippings();
-    if (arr.some(function (c) { return c.id === article.id; })) return;
-    arr.unshift({ id: article.id, title: article.title, url: article.url });
-    setClippings(arr);
+  function setClippings(arr, error) {
+    try {
+      localStorage.setItem(CLIP_KEY, JSON.stringify(arr));
+    } catch (e) {
+      error.hidden = false;
+      error.textContent = 'このブラウザに変更を保存できませんでした。空き容量や保存設定を確認してください。';
+      return false;
+    }
+    renderClippings();
+    return true;
   }
-  function removeClipping(id) {
-    setClippings(getClippings().filter(function (c) { return c.id !== id; }));
+  function appendSaveButton(host, article) {
+    var button = el('button', { className: 'btn-save no-print', attrs: { type: 'button' } });
+    var error = el('span', { className: 'save-error', attrs: { role: 'status' } });
+    var control = { button: button, error: error, article: article };
+    saveControls.push(control);
+    syncSaveButton(control, getClippings());
+    button.addEventListener('click', function () {
+      var arr = getClippings();
+      if (arr.some(function (c) { return sameArticle(c, article); })) return;
+      arr.unshift({ id: article.id, title: article.title, url: article.url });
+      setClippings(arr, error);
+    });
+    host.appendChild(button);
+    host.appendChild(error);
   }
   function renderClippings() {
     var host = document.getElementById('clippings-list');
     host.textContent = '';
     var arr = getClippings();
+    saveControls.forEach(function (control) { syncSaveButton(control, arr); });
+    var error = text('clip-error', '');
     if (!arr.length) {
       host.appendChild(el('p', { className: 'clippings-empty', text: 'まだ切り抜きはありません。記事の「保存」から追加できます。' }));
       return;
     }
-    arr.forEach(function (c) {
+    arr.forEach(function (c, index) {
       var row = el('div', { className: 'clipping-item' });
       var a = el('a', { attrs: { href: c.url || '#', target: '_blank', rel: 'noopener noreferrer' }, text: c.title || '(無題)' });
       var btn = el('button', { className: 'clip-remove', text: '取り消す' });
+      btn.setAttribute('aria-label', '取り消す　' + c.title);
       btn.addEventListener('click', function () {
-        removeClipping(c.id);
-        renderClippings();
+        var rest = getClippings().filter(function (item) { return !sameArticle(item, c); });
+        if (setClippings(rest, error)) {
+          var buttons = host.querySelectorAll('.clip-remove');
+          (buttons[index] || buttons[index - 1] || host).focus({ preventScroll: true });
+        }
       });
       row.appendChild(a);
       row.appendChild(btn);
@@ -952,15 +986,7 @@
         attrs: { href: article.url, target: '_blank', rel: 'noopener noreferrer' }
       }));
     }
-    var saveBtn = el('button', { className: 'btn-save no-print', text: isClipped(article.id) ? '保存済み' : '保存' });
-    if (isClipped(article.id)) saveBtn.classList.add('saved');
-    saveBtn.addEventListener('click', function () {
-      addClipping(article);
-      saveBtn.textContent = '保存済み';
-      saveBtn.classList.add('saved');
-      renderClippings();
-    });
-    actions.appendChild(saveBtn);
+    appendSaveButton(actions, article);
     wrap.appendChild(actions);
 
     return wrap;
@@ -997,32 +1023,21 @@
     }
     var dom = domainOf(article.url);
     if (dom) meta.appendChild(el('span', { className: 'rank-domain', text: dom }));
-    var saveBtn = el('button', { className: 'btn-save no-print', text: isClipped(article.id) ? '保存済み' : '保存', attrs: { type: 'button' } });
-    if (isClipped(article.id)) saveBtn.classList.add('saved');
-    saveBtn.addEventListener('click', function () {
-      addClipping(article);
-      saveBtn.textContent = '保存済み';
-      saveBtn.classList.add('saved');
-      renderClippings();
-    });
-    meta.appendChild(saveBtn);
+    appendSaveButton(meta, article);
     body.appendChild(meta);
     li.appendChild(body);
     return li;
   }
 
   /* ---------- main render ---------- */
-  function renderIssue(issue, opts) {
-    opts = opts || {};
+  function renderIssue(issue) {
 
     if (issue.schemaVersion !== 1) {
       show(document.getElementById('version-notice'));
     }
-    if (opts.isPastIssue) {
-      show(document.getElementById('past-issue-notice'));
-    }
 
     // masthead
+    show(document.querySelector('.masthead-meta'));
     if (issue.editionTitle) text('edition-title', issue.editionTitle);
     if (typeof issue.issueNo === 'number') {
       text('issue-no', 'Issue #' + String(issue.issueNo).padStart(3, '0'));
@@ -1086,14 +1101,8 @@
       if (any) show(document.getElementById('editorial-section'));
     }
 
-    // feedback
+    show(document.querySelector('.closing'));
     renderFeedback(issue);
-
-    // clippings
-    renderClippings();
-
-    // back issues
-    renderBackIssues(issue);
   }
 
   function renderPressStrip(issue) {
@@ -1141,11 +1150,11 @@
     } catch (e) { saved = null; }
 
     if (saved && saved.rating) {
-      host.appendChild(el('p', { className: 'feedback-done', text: 'ご意見ありがとうございました。明日の紙面に活かします。' }));
+      host.appendChild(el('p', { className: 'feedback-done', text: 'このブラウザに評価を記録しました。' }));
       return;
     }
 
-    host.appendChild(el('p', { className: 'feedback-prompt', text: '今日の紙面はいかがでしたか。' }));
+    host.appendChild(el('p', { className: 'feedback-prompt', text: 'この号の感想をこのブラウザに記録できます。' }));
     var buttons = el('div', { className: 'feedback-buttons no-print' });
     var options = [
       { rating: 'harvest', emoji: '🌾', label: '大収穫' },
@@ -1159,16 +1168,36 @@
       btn.appendChild(el('span', { text: opt.label }));
       btn.addEventListener('click', function () {
         var payload = { date: issue.date, edition: issue.edition, rating: opt.rating };
-        try { localStorage.setItem(key, JSON.stringify(payload)); } catch (e) {}
+        try { localStorage.setItem(key, JSON.stringify(payload)); } catch (e) {
+          text('feedback-error', '評価を保存できませんでした。ブラウザの保存設定を確認してください。');
+          return;
+        }
         renderFeedback(issue);
       });
       buttons.appendChild(btn);
     });
     host.appendChild(buttons);
+    host.appendChild(el('div', { className: 'save-error', attrs: { id: 'feedback-error' } }));
   }
 
   /* ---------- back issues (縮刷版) ---------- */
   var BACK_ISSUES_RECENT = 7;
+  var latestIssue = null;
+  var displayedIssue = null;
+  function updateIssueLabels() {
+    if (!latestIssue) return;
+    if (displayedIssue) {
+      document.getElementById('past-issue-notice').hidden =
+        displayedIssue.date === latestIssue.date && displayedIssue.edition === latestIssue.edition;
+    }
+    var key = latestIssue.date + '-' + latestIssue.edition;
+    var latest = document.querySelector('#back-issues-list a[data-issue="' + CSS.escape(key) + '"]');
+    if (latest) {
+      latest.href = '/times/';
+      latest.textContent = '最新号　' + latest.textContent;
+      latest.removeAttribute('data-issue');
+    }
+  }
   function backIssueRow(item) {
     if (!item) return null;
     var date = item.date || item.issueDate;
@@ -1181,20 +1210,19 @@
     var linkText = 'Issue #' + (typeof issueNo === 'number' ? String(issueNo).padStart(3, '0') : '?');
     var theme = (item.theme && item.theme.title) || item.theme || item.themeTitle;
     if (theme) linkText += '　' + theme;
-    row.appendChild(el('a', { text: linkText, attrs: { href: '?issue=' + path } }));
+    row.appendChild(el('a', { text: linkText, attrs: { href: '?issue=' + path, 'data-issue': date + '-' + edition } }));
     if (date) row.appendChild(el('span', { className: 'biq-date', text: date }));
     return row;
   }
-  function renderBackIssues(currentIssue) {
+  function renderBackIssues() {
     var host = document.getElementById('back-issues-list');
-    host.textContent = '';
     fetch('/data/index-manifest.json').then(function (r) {
       if (!r.ok) throw new Error('manifest http ' + r.status);
       return r.json();
     }).then(function (manifest) {
       var months = Array.isArray(manifest.months) ? manifest.months.slice().sort().reverse() : [];
       if (!months.length) {
-        host.appendChild(el('p', { className: 'back-issues-empty', text: '縮刷版はまだありません。' }));
+        host.textContent = '縮刷版はまだありません。';
         return;
       }
       var chain = Promise.resolve();
@@ -1215,9 +1243,10 @@
           }).catch(function () { /* skip a broken month silently */ });
         });
       });
-      chain.then(function () {
+      return chain.then(function () {
+        host.textContent = '';
         if (!groups.length) {
-          host.appendChild(el('p', { className: 'back-issues-empty', text: '縮刷版はまだありません。' }));
+          host.textContent = '縮刷版はまだありません。';
           return;
         }
         // 最新の数号だけ並べ、残りは月ごとに折りたたむ(一覧が200件を超えても紙面の終わりが見えるように)
@@ -1231,6 +1260,7 @@
         });
         host.appendChild(el('div', { className: 'back-issues-month', text: '最近の号' }));
         recent.forEach(function (row) { host.appendChild(row); });
+        updateIssueLabels();
         if (!older.length) return;
         var all = el('details', { className: 'back-issues-all' });
         all.appendChild(el('summary', { text: 'それより前の号(' + older.length + '号)' }));
@@ -1257,23 +1287,39 @@
     if (node) node.remove();
   }
 
-  function boot() {
-    var params = new URLSearchParams(location.search);
-    var issueParam = params.get('issue');
-    var url = issueParam ? '/data/' + issueParam : '/data/latest.json';
-    var isPastIssue = !!issueParam;
-
-    fetch(url).then(function (r) {
+  function fetchIssue(path) {
+    return fetch(path).then(function (r) {
       if (!r.ok) throw new Error('http ' + r.status);
       return r.json();
-    }).then(function (issue) {
-      renderIssue(issue, { isPastIssue: isPastIssue });
+    });
+  }
+
+  function boot() {
+    // 紙面に障害があっても、保存記事とほかの号は読めるようにする。
+    renderClippings();
+    renderBackIssues();
+    window.addEventListener('storage', function (event) {
+      if (event.key === CLIP_KEY || event.key === null) renderClippings();
+    });
+    var issueParam = new URLSearchParams(location.search).get('issue');
+    var latest = fetchIssue('/data/latest.json');
+    latest.then(function (issue) {
+      latestIssue = issue;
+      updateIssueLabels();
+    }).catch(function () { /* 最新号が不明な間は過去号と断定しない */ });
+
+    (issueParam ? fetchIssue('/data/' + issueParam) : latest).then(function (issue) {
+      displayedIssue = issue;
+      renderIssue(issue);
+      updateIssueLabels();
       endLoading();
     }).catch(function (err) {
       endLoading();
-      var host = document.getElementById('page');
-      var msg = el('div', { className: 'notice', text: '紙面を読み込めませんでした。時間を置いてお試しください。' });
-      host.insertBefore(msg, host.firstChild);
+      var msg = el('div', { className: 'notice', text: '紙面を読み込めませんでした。', attrs: { role: 'alert' } });
+      var retry = el('button', { className: 'btn-save retry', text: '再試行', attrs: { type: 'button' } });
+      retry.addEventListener('click', function () { location.reload(); });
+      msg.appendChild(retry);
+      document.getElementById('page').prepend(msg);
       console.error('[yzrs-times] failed to load issue:', err);
     });
   }
